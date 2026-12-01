@@ -8,7 +8,8 @@ from __future__ import annotations
 import re
 import unicodedata
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from difflib import SequenceMatcher
 from typing import Literal
 
 
@@ -194,3 +195,51 @@ def check_quote(quote: str, source: str, cfg: MatchConfig = MatchConfig()) -> Qu
         return QuoteResult("too_short", reason=f"span too short: {short[0]}")
     offsets = tuple((src.index[s], src.index[e - 1] + 1) for s, e in found)
     return QuoteResult("verified", spans=offsets)
+
+
+def closest_passage(
+    quote: str, source: str, cfg: MatchConfig = MatchConfig()
+) -> tuple[str | None, float]:
+    """The real passage that most resembles a rejected quote, as original source text,
+    or None when nothing reaches ``cfg.near_miss_threshold``. Character-level, so it
+    works for every script."""
+    q = normalise(" ".join(split_spans(quote)) or quote, fold_accents=cfg.fold_accents).text
+    src = normalise(source, fold_accents=cfg.fold_accents)
+    hay = src.text
+    if not q or not hay:
+        return None, 0.0
+    size_options = sorted({max(1, int(len(q) * 0.8)), len(q), int(len(q) * 1.2) or 1})
+    step = max(1, len(q) // 4)
+
+    def best_in(starts: range, best: tuple[float, int, int]) -> tuple[float, int, int]:
+        for size in size_options:
+            for start in starts:
+                if start + size > len(hay) and start > 0:
+                    continue
+                ratio = SequenceMatcher(None, q, hay[start : start + size]).ratio()
+                if ratio > best[0]:
+                    best = (ratio, start, size)
+        return best
+
+    best = best_in(range(0, max(1, len(hay) - min(size_options) + 1), step), (0.0, 0, len(q)))
+    _, s0, _ = best
+    best = best_in(range(max(0, s0 - step), min(len(hay), s0 + step + 1)), best)
+    ratio, start, size = best
+    if ratio < cfg.near_miss_threshold:
+        return None, ratio
+    end = min(len(hay), start + size)
+    if not is_unspaced(quote):  # widen to whole words so the passage reads naturally
+        while start > 0 and hay[start - 1] != " ":
+            start -= 1
+        while end < len(hay) and hay[end] != " ":
+            end += 1
+    return source[src.index[start] : src.index[end - 1] + 1], ratio
+
+
+def verify(quote: str, source: str, cfg: MatchConfig = MatchConfig()) -> QuoteResult:
+    """check_quote, plus the closest real passage when the quote is rejected."""
+    result = check_quote(quote, source, cfg)
+    if result.status != "rejected":
+        return result
+    passage, ratio = closest_passage(quote, source, cfg)
+    return replace(result, closest=passage, similarity=round(ratio, 3))
