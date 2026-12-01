@@ -42,6 +42,15 @@ def _fold(piece: str, fold_accents: bool) -> str:
     return piece
 
 
+_SIGNS = {"+": "+", "-": "-", "\u2212": "-", "\u2010": "-", "\u2011": "-", "\u2012": "-",
+          "\u2013": "-"}
+
+
+def _is_token_symbol(ch: str) -> bool:
+    """Symbols that change meaning when swapped: £ vs $, 50% vs 50."""
+    return unicodedata.category(ch) == "Sc" or ch in "%\u2030"
+
+
 def _is_separator(ch: str) -> bool:
     cat = unicodedata.category(ch)
     return ch.isspace() or cat[0] in "PSZ" or cat == "Cc"
@@ -59,8 +68,21 @@ def normalise(text: str, *, fold_accents: bool = False) -> Normalised:
         j = i + 1
         while j < n and unicodedata.category(text[j]).startswith("M"):
             j += 1
+        next_is_digit = j < n and unicodedata.category(text[j]) == "Nd"
         for ch in _fold(text[i:j], fold_accents):
-            if _is_separator(ch):
+            if ch in _SIGNS and next_is_digit:
+                if out and out[-1] != " ":
+                    out.append(" ")
+                    index.append(i)
+                out.append(_SIGNS[ch])  # glued to its number: "-5" stays "-5"
+                index.append(i)
+            elif _is_token_symbol(ch):
+                if out and out[-1] != " ":
+                    out.append(" ")
+                    index.append(i)
+                out.extend([ch, " "])  # its own token: "50%" and "50 %" compare equal
+                index.extend([i, i])
+            elif _is_separator(ch):
                 if out and out[-1] != " ":
                     out.append(" ")
                     index.append(i)
@@ -148,9 +170,13 @@ def _find_in_order(
     """Depth-first search over all occurrences: one per needle, in order, each starting
     within ``max_gap`` characters of the previous one's end."""
 
+    failed: set[tuple[int, int]] = set()
+
     def search(k: int, prev_end: int) -> list[tuple[int, int]] | None:
         if k == len(needles):
             return []
+        if (k, prev_end) in failed:
+            return None
         needle, spaced = needles[k]
         for start in _occurrences(hay, needle, spaced, prev_end):
             if k > 0 and start - prev_end > max_gap:
@@ -158,6 +184,7 @@ def _find_in_order(
             rest = search(k + 1, start + len(needle))
             if rest is not None:
                 return [(start, start + len(needle))] + rest
+        failed.add((k, prev_end))
         return None
 
     return search(0, 0)
@@ -175,6 +202,14 @@ def check_quote(quote: str, source: str, cfg: MatchConfig = MatchConfig()) -> Qu
     """Verify one quote against its own source. Deterministic; no closest-passage search."""
     if not normalise(quote).text:
         return QuoteResult("too_short", reason="empty quote")
+    src = normalise(source, fold_accents=cfg.fold_accents)
+    whole = normalise(quote, fold_accents=cfg.fold_accents).text
+    if not span_too_short(quote, cfg):
+        # Stricter than the split check: every word, brackets included, contiguous.
+        start = next(_occurrences(src.text, whole, not is_unspaced(quote), 0), None)
+        if start is not None:
+            end = start + len(whole)
+            return QuoteResult("verified", spans=((src.index[start], src.index[end - 1] + 1),))
     spans = split_spans(quote)
     if not spans:
         return QuoteResult("rejected", reason="only bracketed text")
@@ -184,7 +219,6 @@ def check_quote(quote: str, source: str, cfg: MatchConfig = MatchConfig()) -> Qu
         for s in spans
         if not span_too_short(s, cfg)
     ]
-    src = normalise(source, fold_accents=cfg.fold_accents)
     found: list[tuple[int, int]] = []
     if needles:
         match = _find_in_order(src.text, needles, cfg.max_gap)

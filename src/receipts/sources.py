@@ -87,6 +87,10 @@ def load_sources(
     path = Path(path)
     if path.is_dir():
         files = sorted(p for p in path.iterdir() if p.suffix.lower() in SUFFIXES)
+    elif path.suffix.lower() in SUFFIXES:
+        files = [path]
+    elif path.exists():
+        raise SourceError(f"{path}: unsupported file type (use {', '.join(sorted(SUFFIXES))})")
     else:
         files = [path]
     sources: dict[str, Source] = {}

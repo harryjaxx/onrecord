@@ -89,3 +89,10 @@ def test_vtt_voice_tags_and_short_times(tmp_path):
     src = load_sources(tmp_path)["c"]
     assert src.text == "price is the issue"
     assert timestamp_at(src, 0) == "00:03:12"
+
+
+def test_single_file_must_be_supported_type(tmp_path):
+    f = tmp_path / "secrets.env"
+    f.write_text("API_TOKEN=abc", encoding="utf-8")
+    with pytest.raises(SourceError, match="unsupported"):
+        load_sources(f)

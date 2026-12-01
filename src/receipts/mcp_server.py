@@ -85,7 +85,31 @@ def list_categories() -> list[dict]:
     return [asdict(c) for c in load_categories()]
 
 
-def build_server():
+def check_quotes_remote(
+    extracts: list[dict],
+    sources: dict[str, str],
+    strict: bool = False,
+    fold_accents: bool = False,
+) -> dict:
+    """Verify every quote in the extracts against its own source, word for word.
+
+    extracts: extract objects, each {"source_id": str, "insights": [{"category", "insight",
+    "quote", "theme"?, "timestamp"?}]}. sources: {source_id: full text}. Returns per-quote
+    status (verified / rejected / too_short), the closest real passage for rejected quotes, a
+    summary, and exit_code (0 = pass, 1 = some quote was rejected)."""
+    return check_quotes(extracts, sources=sources, strict=strict, fold_accents=fold_accents)
+
+
+def build_report_remote(
+    extracts: list[dict], sources: dict[str, str], fold_accents: bool = False
+) -> dict:
+    """Build the voice-of-customer report from verified quotes only. Same inputs as
+    check_quotes. Returns {"markdown": str, "json": dict}."""
+    return build_report_tool(extracts, sources=sources, fold_accents=fold_accents)
+
+
+def build_server(allow_paths: bool = True):
+    """allow_paths=False (HTTP mode) removes every parameter that reads the server's disk."""
     from mcp.server.mcpserver import MCPServer
 
     server = MCPServer(
@@ -95,8 +119,10 @@ def build_server():
             "copied verbatim, then call check_quotes; never present a quote it rejects."
         ),
     )
-    server.add_tool(check_quotes, name="check_quotes")
-    server.add_tool(build_report_tool, name="build_report")
+    server.add_tool(check_quotes if allow_paths else check_quotes_remote, name="check_quotes")
+    server.add_tool(
+        build_report_tool if allow_paths else build_report_remote, name="build_report"
+    )
     server.add_tool(list_categories, name="list_categories")
     return server
 
@@ -108,7 +134,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args(argv)
     try:
-        server = build_server()
+        server = build_server(allow_paths=not args.http)
     except ImportError:  # pragma: no cover
         parser.exit(2, 'receipts-mcp needs the MCP extra: pip install "voc-receipts[mcp]"\n')
     if args.http:

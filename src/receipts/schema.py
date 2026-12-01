@@ -69,7 +69,10 @@ def load_categories(path: Path | None = None) -> list[Category]:
         raw = resources.files("receipts").joinpath("categories.yaml").read_text(encoding="utf-8")
         where = "bundled categories.yaml"
     else:
-        raw = Path(path).read_text(encoding="utf-8")
+        try:
+            raw = Path(path).read_text(encoding="utf-8-sig")
+        except (OSError, UnicodeDecodeError) as exc:
+            raise SchemaError(f"{path}: cannot read categories file ({exc})") from exc
         where = str(path)
     try:
         data = yaml.safe_load(raw)
@@ -81,7 +84,7 @@ def load_categories(path: Path | None = None) -> list[Category]:
 def _parse_file(path: Path, allowed: set[str]) -> list[Insight]:
     try:
         data = json.loads(path.read_text(encoding="utf-8-sig"))
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise SchemaError(f"{path.name}: not valid JSON ({exc})") from exc
     return _parse_data(data, path.name, allowed)
 
@@ -128,6 +131,9 @@ def parse_extract(
 def load_extracts(path: Path, categories: list[Category]) -> list[Insight]:
     """Load one extract file, or every *.json file in a directory (sorted by name)."""
     path = Path(path)
-    files = sorted(path.glob("*.json")) if path.is_dir() else [path]
+    if path.is_dir():
+        files = sorted(p for p in path.iterdir() if p.suffix.lower() == ".json")
+    else:
+        files = [path]
     allowed = {c.key for c in categories}
     return [insight for f in files for insight in _parse_file(f, allowed)]

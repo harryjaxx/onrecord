@@ -72,7 +72,7 @@ claude mcp add --transport stdio receipts -- receipts-mcp     # Claude Code
 codex mcp add receipts -- receipts-mcp                        # Codex
 ```
 
-The server exposes three tools: `check_quotes`, `build_report` and `list_categories`. For apps that only connect to remote servers, such as ChatGPT, run `receipts-mcp --http` (it serves `http://127.0.0.1:8000/mcp`), put it behind HTTPS, and add that URL as a connector. There is no hosted instance: you run the server, so your transcripts stay with you.
+The server exposes three tools: `check_quotes`, `build_report` and `list_categories`. For apps that only connect to remote servers, such as ChatGPT, run `receipts-mcp --http` (it serves `http://127.0.0.1:8000/mcp`), put it behind HTTPS, and add that URL as a connector. In HTTP mode the tools take text only and never read the server's disk. There is no hosted instance: you run the server, so your transcripts stay with you.
 
 ### Python
 
@@ -96,6 +96,7 @@ verify("we were quoted almost triple by the other lot",
 | Minimum quote length | 4 words, or 10 characters in Chinese, Japanese and Thai | `--min-words`, `--min-chars` |
 | Maximum gap between `…`-joined pieces | 400 characters | `--max-gap` |
 | Accents must match (`für` ≠ `fur`) | on | `--fold-accents` to relax |
+| Currency, percent and +/− signs must match (`£50` ≠ `$50`) | on | |
 | Closest passage shown when similarity is at least | 0.6 | |
 
 Inputs: `.txt`, `.md`, `.vtt` and `.srt` transcripts, and `.csv` review exports (one row per review, `id` and `text` columns; Excel's Windows-1252 exports are read correctly).

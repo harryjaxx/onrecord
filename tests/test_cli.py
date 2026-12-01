@@ -54,3 +54,24 @@ def test_schema_prints_json(capsys):
 def test_demo(capsys):
     assert main(["demo"]) == 0
     assert capsys.readouterr().out.startswith("VOICE OF CUSTOMER")
+
+
+def test_non_utf8_extract_returns_2(project):
+    (project / "extracts" / "call-1.json").write_bytes(b'{"source_id": "call-1", "insights": [{"category": "objection", "insight": "caf\xe9", "quote": "x"}]}')
+    assert main(["check", str(project / "sources"), str(project / "extracts")]) == 2
+
+
+def test_missing_categories_file_returns_2(project):
+    args = ["check", str(project / "sources"), str(project / "extracts"), "--categories", str(project / "nope.yaml")]
+    assert main(args) == 2
+
+
+def test_no_quotes_returns_2(project, tmp_path):
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    assert main(["check", str(project / "sources"), str(empty)]) == 2
+
+
+def test_uppercase_json_suffix_loaded(project):
+    (project / "extracts" / "call-1.json").rename(project / "extracts" / "call-1.JSON")
+    assert main(["check", str(project / "sources"), str(project / "extracts"), "--max-rejection-rate", "1"]) == 0

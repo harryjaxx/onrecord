@@ -6,7 +6,8 @@
 {"source_id": "call-01", "quote": "Every Monday my analysts spend about six hours ... By the time the weekly report reaches leadership", "expected": "verified", "why": "en-elision-three-dots"}
 {"source_id": "call-01", "quote": "We have four years of history — I cannot afford to lose it", "expected": "verified", "why": "en-elision-spaced-em-dash"}
 {"source_id": "call-01", "quote": "We have four years of history, and I [Dana] cannot afford to lose it", "expected": "verified", "why": "en-brackets-ignored"}
-{"source_id": "call-01", "quote": "[We have four years of history]", "expected": "rejected", "why": "en-bracket-only"}
+{"source_id": "call-01", "quote": "[The whole team agreed it was a great fit]", "expected": "rejected", "why": "en-bracket-only"}
+{"source_id": "call-01", "quote": "[We have four years of history]", "expected": "verified", "why": "en-bracketed-but-verbatim"}
 {"source_id": "call-01", "quote": "I'd get six hours of analyst time back every single week … Every Monday my analysts spend about six hours", "expected": "rejected", "why": "en-out-of-order-elision"}
 {"source_id": "call-01", "quote": "I'm worried about the price … I'd get six hours of analyst time back every single week", "expected": "rejected", "why": "en-gap-over-400-stitch"}
 {"source_id": "call-01", "quote": "Our budget this year is tight … almost double what we pay for our current tools", "expected": "verified", "why": "en-gap-under-400-verified"}

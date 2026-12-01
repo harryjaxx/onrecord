@@ -66,6 +66,8 @@ def _run(args: argparse.Namespace):
     categories = load_categories(args.categories)
     sources = load_sources(args.sources, csv_id_col=args.csv_id_col, csv_text_col=args.csv_text_col)
     insights = load_extracts(args.extracts, categories)
+    if not insights:
+        raise SchemaError(f"no quotes found in {args.extracts}: nothing was checked")
     checked, summary = check_extracts(sources, insights, cfg)
     return checked, summary, categories, sources
 

@@ -111,3 +111,53 @@ def test_inserted_novel_word_rejects(case):
     run = words[i : i + k]
     quote = " ".join(run[:2] + ["zebracorn"] + run[2:])
     assert check_quote(quote, " ".join(words)).status == "rejected"
+
+
+# --- final-review regressions ---------------------------------------------------------
+
+
+def test_repetitive_source_does_not_explode():
+    import time
+
+    src = "yeah " * 2000
+    piece = "yeah yeah yeah yeah"
+    quote = " … ".join([piece] * 4 + ["we never said this sentence"])
+    start = time.perf_counter()
+    assert check_quote(quote, src).status == "rejected"
+    assert time.perf_counter() - start < 2
+
+
+def test_verbatim_quote_with_ellipsis_in_source():
+    src = "Customer: I mean... it is just too expensive for what it is, honestly."
+    assert check_quote("I mean... it is just too expensive for what it is", src).status == "verified"
+
+
+def test_verbatim_quote_with_dashes_in_source():
+    src = "The price — honestly — is way too much for us this year."
+    assert check_quote("The price — honestly — is way too much for us", src).status == "verified"
+
+
+def test_verbatim_quote_with_inaudible_tag_in_source():
+    src = "Well I think [inaudible] the price is way too high for us right now."
+    quote = "I think [inaudible] the price is way too high for us"
+    assert check_quote(quote, src).status == "verified"
+
+
+def test_currency_symbol_must_match():
+    assert check_quote("it costs £50 a month for us", "it costs $50 a month for us").status == "rejected"
+
+
+def test_percent_must_match():
+    assert check_quote("they raised prices by 50% this year", "they raised prices by 50 this year").status == "rejected"
+
+
+def test_percent_spacing_is_irrelevant():
+    assert check_quote("they raised prices by 50% this year", "they raised prices by 50 % this year").status == "verified"
+
+
+def test_sign_before_digit_must_match():
+    assert check_quote("our churn went -5 points last quarter", "our churn went +5 points last quarter").status == "rejected"
+
+
+def test_hyphen_between_words_still_ignored():
+    assert check_quote("self-serve onboarding is really slow", "self serve onboarding is really slow").status == "verified"

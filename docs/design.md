@@ -19,7 +19,7 @@ The trade-off is that receipts checks *wording*, not *meaning*. It answers "did 
 Before comparing, the quote and the source are both normalised:
 
 1. Unicode NFKC, then casefold, so full-width forms, ligatures and case differences don't matter (`Straße` = `strasse`).
-2. Every punctuation mark, symbol and run of whitespace becomes a single space, so commas, curly quotes and line breaks don't matter.
+2. Every punctuation mark, symbol and run of whitespace becomes a single space, so commas, curly quotes and line breaks don't matter. Three kinds of symbol are kept, because swapping them changes the meaning: currency signs (`£50` ≠ `$50`), percent signs (`50%` ≠ `50`, though `50%` = `50 %`), and a plus or minus sign written against a number (`-5` ≠ `+5`). A hyphen between words is still ignored (`self-serve` = `self serve`).
 3. A character and its combining accents are treated as one unit, so decomposed and precomposed accents compare equal.
 4. Letters and digits of every script are kept. **Accents are kept by default** (`für` ≠ `fur`); `--fold-accents` relaxes this for transcription tools that drop them.
 
@@ -32,7 +32,7 @@ Extractors legitimately shorten and clarify quotes. Two edits are allowed:
 - **Elision.** `…`, `...` or a spaced em dash ` — ` between pieces. Each piece is checked separately.
 - **Brackets.** `[like this]` marks a correction or clarification and is ignored. A quote that is *only* brackets is rejected.
 
-Everything else must match.
+Everything else must match. A quote copied exactly as written, including any `...`, dashes or `[inaudible]` tags that are really in the source, is first tried as one contiguous piece; that is stricter than the split check, so it can only rescue genuine quotes.
 
 ## The rules
 
@@ -45,7 +45,7 @@ Everything else must match.
 | Each piece needs **4 words**, or **10 characters** in scripts written without spaces | `--min-words`, `--min-chars` | A two-word fragment matches almost anything, so it proves nothing. |
 | Closest passage shown at similarity **≥ 0.6** | | Below that, a "closest" passage would mislead more than help. |
 
-The search tries **every** occurrence of each piece, not just the first, so a phrase repeated earlier in a call never causes a false rejection.
+The search tries **every** occurrence of each piece, not just the first, so a phrase repeated earlier in a call never causes a false rejection. Failed search states are remembered, so very repetitive transcripts cannot make it slow.
 
 A quote gets one of three statuses. When pieces disagree, the worst wins: `rejected`, then `too_short`, then `verified`.
 
@@ -72,5 +72,5 @@ receipts is a guard against **careless or overconfident extraction**, not agains
 
 - `receipts.match`: the checker core, standard library only.
 - `receipts check` / `report` / `demo` / `schema`: the CLI.
-- `receipts-mcp`: an MCP server (stdio, or streamable HTTP with `--http`) exposing `check_quotes`, `build_report` and `list_categories`. Inline input is capped at 2 MB per call; for larger batches run it locally and pass `sources_dir`.
+- `receipts-mcp`: an MCP server (stdio, or streamable HTTP with `--http`) exposing `check_quotes`, `build_report` and `list_categories`. Inline input is capped at 2 MB per call; for larger batches run it locally and pass `sources_dir`. In `--http` mode the tools have no path parameters at all, so a remote caller can never make the server read its own disk.
 - `skills/receipts/SKILL.md`: the extraction procedure for Claude Code, Codex and any agent that reads Agent Skills.
