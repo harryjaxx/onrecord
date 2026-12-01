@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "onrecord"
-version = "0.1.0"
+version = "0.1.1"
 description = "Voice-of-customer insights where every quote is checked, word for word, against its source."
 readme = "README.md"
 license = "MIT"

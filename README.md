@@ -15,6 +15,8 @@
 
 AI is very good at pulling objections and pain points out of transcripts. It is also very good at inventing quotes that sound exactly like your customers. `onrecord` lets your AI agent do the reading and makes sure nothing it quotes was made up.
 
+<!-- mcp-name: io.github.harryjaxx/onrecord -->
+
 ## Before and after
 
 | Without onrecord | With onrecord |
@@ -71,6 +73,8 @@ pip install "onrecord[mcp]"
 claude mcp add --transport stdio onrecord -- onrecord-mcp     # Claude Code
 codex mcp add onrecord -- onrecord-mcp                        # Codex
 ```
+
+Without installing anything first, `uvx --with "mcp~=2.0" onrecord mcp` runs the same server. It is also listed in the [MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.harryjaxx/onrecord`.
 
 The server exposes three tools: `check_quotes`, `build_report` and `list_categories`. For apps that only connect to remote servers, such as ChatGPT, run `onrecord-mcp --http` (it serves `http://127.0.0.1:8000/mcp`), put it behind HTTPS, and add that URL as a connector. In HTTP mode the tools take text only and never read the server's disk. There is no hosted instance: you run the server, so your transcripts stay with you.
 

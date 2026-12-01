@@ -53,6 +53,7 @@ def _parser() -> argparse.ArgumentParser:
     report.add_argument("--json", type=Path, help="Also write the report as JSON")
 
     sub.add_parser("demo", help="Run on the bundled sample calls")
+    sub.add_parser("mcp", help="Run the MCP server (same as onrecord-mcp; needs onrecord[mcp])")
     sub.add_parser("schema", help="Print the extract JSON Schema")
     return parser
 
@@ -91,6 +92,12 @@ def _demo_args() -> argparse.Namespace:
 
 
 def _main(argv: list[str] | None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["mcp"]:  # `uvx onrecord mcp`, the form the MCP Registry runs
+        from . import mcp_server
+
+        mcp_server.main(argv[1:])
+        return 0
     args = _parser().parse_args(argv)
     try:
         if args.command == "schema":
