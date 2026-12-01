@@ -1,9 +1,9 @@
 {
-  "name": "receipts",
+  "name": "onrecord",
   "version": "0.1.0",
   "description": "Voice-of-customer insights from calls, reviews and interviews, with every quote checked word for word against its source.",
   "author": { "name": "Harry Otuechere" },
   "license": "MIT",
-  "repository": "https://github.com/harryjaxx/receipts",
+  "repository": "https://github.com/harryjaxx/onrecord",
   "keywords": ["voice-of-customer", "customer-research", "quotes", "marketing"]
 }

@@ -1,4 +1,4 @@
-"""Fill the README demo block and docs/assets/demo.svg from a real `receipts demo` run.
+"""Fill the README demo block and docs/assets/demo.svg from a real `onrecord demo` run.
 
 Run after changing the sample data: python scripts/render_demo.py
 The tests fail if the README drifts from what the demo actually prints.
@@ -10,13 +10,13 @@ from html import escape
 from importlib import resources
 from pathlib import Path
 
-from receipts.check import check_extracts
-from receipts.report import build_report
-from receipts.schema import load_categories, load_extracts
-from receipts.sources import load_sources
+from onrecord.check import check_extracts
+from onrecord.report import build_report
+from onrecord.schema import load_categories, load_extracts
+from onrecord.sources import load_sources
 
 ROOT = Path(__file__).resolve().parent.parent
-EXAMPLES = Path(str(resources.files("receipts").joinpath("examples")))
+EXAMPLES = Path(str(resources.files("onrecord").joinpath("examples")))
 
 
 def _report() -> dict:
@@ -38,7 +38,7 @@ def _clip(text: str, width: int = 86) -> str:
 
 def demo_svg() -> str:
     report = _report()
-    rows: list[tuple[str, str]] = [("#8A8F98", "$ receipts demo"), ("", "")]
+    rows: list[tuple[str, str]] = [("#8A8F98", "$ onrecord demo"), ("", "")]
     rows += [("#F7F8F8", report["headline"][0]), ("#B4B9FF", report["headline"][1]), ("", "")]
     objections = next(c for c in report["categories"] if c["key"] == "objection")
     top = objections["groups"][0]
@@ -59,7 +59,7 @@ def demo_svg() -> str:
     )
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" '
-        f'height="{height}" role="img" aria-label="receipts demo output: '
+        f'height="{height}" role="img" aria-label="onrecord demo output: '
         f'{escape(report["headline"][1])}">'
         "<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;"
         "font-size:14px;white-space:pre}</style>"

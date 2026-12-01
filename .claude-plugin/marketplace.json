@@ -1,12 +1,12 @@
 {
-  "name": "receipts",
-  "description": "receipts: voice-of-customer insights where every quote is verified against its source.",
+  "name": "onrecord",
+  "description": "onrecord: voice-of-customer insights where every quote is verified against its source.",
   "owner": {
     "name": "Harry Otuechere"
   },
   "plugins": [
     {
-      "name": "receipts",
+      "name": "onrecord",
       "source": "./",
       "description": "Voice-of-customer insights with verified quotes."
     }

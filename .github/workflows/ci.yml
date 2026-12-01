@@ -17,4 +17,4 @@ jobs:
       - run: pip install -e ".[dev,mcp]"
       - run: ruff check .
       - run: coverage run -m pytest
-      - run: coverage report --include=src/receipts/match.py --fail-under=90
+      - run: coverage report --include=src/onrecord/match.py --fail-under=90

@@ -48,7 +48,7 @@ def header(t: dict) -> str:
             f'<text class="s" x="{x + pw / 2}" y="341.5" font-size="18" font-weight="500" '
             f'text-anchor="middle" fill="{color}">{label}{" ✔" if last else ""}</text>'
         )
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="receipts: customer insights where every quote is checked against its source">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="onrecord: customer quotes, on the record. Every quote checked against its source.">
 <style>.s{{font-family:{SANS}}}</style>
 <defs>
 <clipPath id="c"><rect width="{w}" height="{h}" rx="20"/></clipPath>
@@ -66,22 +66,22 @@ def header(t: dict) -> str:
 <rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="19.5" fill="none" stroke="{t['line']}" stroke-opacity="{t['line_op']}"/>
 <rect x="64" y="58" width="388" height="38" rx="19" fill="{t['chip']}" fill-opacity="{t['chip_op']}" stroke="{t['line']}" stroke-opacity="{t['chip_line_op']}"/>
 <circle cx="86" cy="77" r="4.5" fill="{t['cyan']}"><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></circle>
-<text class="s" x="101" y="82.5" font-size="15" font-weight="600" letter-spacing="1.6" fill="{t['chip_text']}">VOICE OF CUSTOMER · VERIFIED</text>
-<text class="s" x="58" y="196" font-size="96" font-weight="700" letter-spacing="-2.5" fill="url(#t)">receipts</text>
-<text class="s" x="64" y="250" font-size="28" fill="{t['muted']}">Customer insights where every quote is checked against its source.</text>
+<text class="s" x="101" y="82.5" font-size="15" font-weight="600" letter-spacing="1.6" fill="{t['chip_text']}">CUSTOMER QUOTES · ON THE RECORD</text>
+<text class="s" x="58" y="196" font-size="96" font-weight="700" letter-spacing="-2.5" fill="url(#t)">onrecord</text>
+<text class="s" x="64" y="250" font-size="26" fill="{t['muted']}">Voice-of-customer insights, every quote checked against its source.</text>
 {flows}{pills}
 </svg>
 '''
 
 
-ICON = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="receipts">
+ICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="onrecord">
 <defs><linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C5CFF"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs>
 <rect width="128" height="128" rx="28" fill="#08090A"/>
-<path d="M36 22h56v80l-7-6-7 6-7-6-7 6-7-6-7 6-7-6-7 6z" fill="#FFFFFF" fill-opacity=".08" stroke="url(#v)" stroke-width="4" stroke-linejoin="round"/>
-<path d="M48 40h32M48 52h24" stroke="#8A8F98" stroke-width="4" stroke-linecap="round"/>
-<path d="M48 72l10 10 22-22" fill="none" stroke="url(#v)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 38a14 14 0 0 1 14-14h46a14 14 0 0 1 14 14v30a14 14 0 0 1-14 14H58l-18 16V82h-2a14 14 0 0 1-14-14z" fill="#FFFFFF" fill-opacity=".07" stroke="url(#v)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M44 53l10 10 22-22" fill="none" stroke="url(#v)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="100" cy="28" r="9" fill="#FF4D6D"/>
 </svg>
-'''
+"""
 
 
 def main() -> None:

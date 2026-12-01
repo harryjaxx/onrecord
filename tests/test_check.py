@@ -1,6 +1,6 @@
-from receipts.check import RunSummary, check_extracts, exit_code
-from receipts.schema import Insight
-from receipts.sources import Source
+from onrecord.check import RunSummary, check_extracts, exit_code
+from onrecord.schema import Insight
+from onrecord.sources import Source
 
 SOURCES = {"call-1": Source("call-1", "we were quoted almost double by the other lot", "x")}
 

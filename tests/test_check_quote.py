@@ -1,7 +1,7 @@
 from hypothesis import given
 from hypothesis import strategies as st
 
-from receipts.match import MatchConfig, check_quote
+from onrecord.match import MatchConfig, check_quote
 
 SRC = (
     "Honestly, we were quoted almost double by the other lot, "

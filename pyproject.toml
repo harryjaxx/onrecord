@@ -3,7 +3,7 @@ requires = ["hatchling>=1.24"]
 build-backend = "hatchling.build"
 
 [project]
-name = "voc-receipts"
+name = "onrecord"
 version = "0.1.0"
 description = "Voice-of-customer insights where every quote is checked, word for word, against its source."
 readme = "README.md"
@@ -24,24 +24,24 @@ mcp = ["mcp>=2.0,<3"]
 dev = ["pytest>=8", "hypothesis>=6.100", "coverage>=7.5", "ruff>=0.6"]
 
 [project.scripts]
-receipts = "receipts.cli:main"
-receipts-mcp = "receipts.mcp_server:main"
+onrecord = "onrecord.cli:main"
+onrecord-mcp = "onrecord.mcp_server:main"
 
 [project.urls]
-Homepage = "https://github.com/harryjaxx/receipts"
+Homepage = "https://github.com/harryjaxx/onrecord"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/receipts"]
+packages = ["src/onrecord"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
 [tool.coverage.run]
-source = ["src/receipts"]
+source = ["src/onrecord"]
 
 [tool.ruff]
 line-length = 100
 target-version = "py310"
 
 [tool.ruff.lint.flake8-bugbear]
-extend-immutable-calls = ["receipts.match.MatchConfig", "MatchConfig"]
+extend-immutable-calls = ["onrecord.match.MatchConfig", "MatchConfig"]

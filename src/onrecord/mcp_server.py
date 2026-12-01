@@ -1,4 +1,4 @@
-"""receipts as an MCP server: stdio for local apps, streamable HTTP for remote ones."""
+"""onrecord as an MCP server: stdio for local apps, streamable HTTP for remote ones."""
 
 from __future__ import annotations
 
@@ -113,7 +113,7 @@ def build_server(allow_paths: bool = True):
     from mcp.server.mcpserver import MCPServer
 
     server = MCPServer(
-        "receipts",
+        "onrecord",
         instructions=(
             "Voice-of-customer extraction with verified quotes. Extract insights with quotes "
             "copied verbatim, then call check_quotes; never present a quote it rejects."
@@ -128,7 +128,7 @@ def build_server(allow_paths: bool = True):
 
 
 def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(prog="receipts-mcp", description="receipts MCP server")
+    parser = argparse.ArgumentParser(prog="onrecord-mcp", description="onrecord MCP server")
     parser.add_argument("--http", action="store_true", help="Serve streamable HTTP, not stdio")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8000)
@@ -136,7 +136,7 @@ def main(argv: list[str] | None = None) -> None:
     try:
         server = build_server(allow_paths=not args.http)
     except ImportError:  # pragma: no cover
-        parser.exit(2, 'receipts-mcp needs the MCP extra: pip install "voc-receipts[mcp]"\n')
+        parser.exit(2, 'onrecord-mcp needs the MCP extra: pip install "onrecord[mcp]"\n')
     if args.http:
         server.run(transport="streamable-http", host=args.host, port=args.port)
     else:

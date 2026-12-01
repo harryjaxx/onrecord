@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from receipts.schema import EXTRACT_JSON_SCHEMA, SchemaError, load_categories, load_extracts
+from onrecord.schema import EXTRACT_JSON_SCHEMA, SchemaError, load_categories, load_extracts
 
 DEFAULT_KEYS = ["objection", "pain_point", "buying_reason", "competitor_mention", "feature_request"]
 

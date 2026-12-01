@@ -1,7 +1,7 @@
 from hypothesis import given
 from hypothesis import strategies as st
 
-from receipts.match import normalise
+from onrecord.match import normalise
 
 
 def test_basic():

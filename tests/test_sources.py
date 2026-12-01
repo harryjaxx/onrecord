@@ -1,6 +1,6 @@
 import pytest
 
-from receipts.sources import SourceError, load_sources, timestamp_at
+from onrecord.sources import SourceError, load_sources, timestamp_at
 
 VTT = (
     "WEBVTT\n\n1\n00:03:12.000 --> 00:03:15.000\nwe were quoted almost\n"

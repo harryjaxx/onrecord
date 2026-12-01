@@ -1,4 +1,4 @@
-from receipts.match import closest_passage, verify
+from onrecord.match import closest_passage, verify
 
 SRC = (
     "Honestly, we were quoted almost double by the other lot, "

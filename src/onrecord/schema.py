@@ -33,7 +33,7 @@ class Insight:
 
 EXTRACT_JSON_SCHEMA: dict = {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "title": "receipts extract",
+    "title": "onrecord extract",
     "description": "Insights pulled from one source. Every quote must be copied verbatim.",
     "type": "object",
     "required": ["source_id", "insights"],
@@ -66,7 +66,7 @@ _REQUIRED = ("category", "insight", "quote")
 def load_categories(path: Path | None = None) -> list[Category]:
     """Load categories from ``path``, or the bundled defaults."""
     if path is None:
-        raw = resources.files("receipts").joinpath("categories.yaml").read_text(encoding="utf-8")
+        raw = resources.files("onrecord").joinpath("categories.yaml").read_text(encoding="utf-8")
         where = "bundled categories.yaml"
     else:
         try:

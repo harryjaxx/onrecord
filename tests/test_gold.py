@@ -6,10 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from receipts.match import verify
-from receipts.sources import load_sources
+from onrecord.match import verify
+from onrecord.sources import load_sources
 
-EXAMPLES = Path(str(resources.files("receipts").joinpath("examples")))
+EXAMPLES = Path(str(resources.files("onrecord").joinpath("examples")))
 SOURCES = load_sources(EXAMPLES / "sources")
 GOLD = [
     json.loads(line)

@@ -27,7 +27,7 @@ def test_limits_stated():
 
 
 def test_plugin_install_line():
-    assert "/plugin install receipts" in README
+    assert "/plugin install onrecord" in README
 
 
 def test_assets_exist():

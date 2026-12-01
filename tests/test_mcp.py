@@ -5,14 +5,14 @@ from pathlib import Path
 
 import pytest
 
-from receipts.mcp_server import build_report_tool, build_server, check_quotes, list_categories
+from onrecord.mcp_server import build_report_tool, build_server, check_quotes, list_categories
 
 SOURCES = {"call-1": "we were quoted almost double by the other lot, so price is way too expensive"}
 EXTRACTS = [{"source_id": "call-1", "insights": [
     {"category": "objection", "insight": "Pricey", "quote": "we were quoted almost double"},
     {"category": "objection", "insight": "Pricey", "quote": "we were quoted almost triple"},
 ]}]
-EXAMPLES = Path(str(resources.files("receipts").joinpath("examples")))
+EXAMPLES = Path(str(resources.files("onrecord").joinpath("examples")))
 
 
 def test_check_quotes_inline():

@@ -1,4 +1,4 @@
-# Design note: how receipts decides a quote is real
+# Design note: how onrecord decides a quote is real
 
 ## The problem
 
@@ -6,13 +6,13 @@ Language models extract insights from transcripts well. They also produce quotes
 
 ## Why the check is deterministic
 
-The obvious fix is to ask a second model whether each quote is supported. receipts deliberately does not do that:
+The obvious fix is to ask a second model whether each quote is supported. onrecord deliberately does not do that:
 
 - **A model judging a model inherits the same failure.** A checker that can be talked into "close enough" is not a check.
-- **It must be repeatable.** The same inputs give the same verdict on every run, on every machine, so it can gate CI and the numbers in the README can be reproduced (`receipts demo`).
+- **It must be repeatable.** The same inputs give the same verdict on every run, on every machine, so it can gate CI and the numbers in the README can be reproduced (`onrecord demo`).
 - **It needs no API key and sends nothing anywhere.** The user's own agent does the extracting; checking is plain code.
 
-The trade-off is that receipts checks *wording*, not *meaning*. It answers "did the customer say these words, in this order?" and nothing more (see Limits).
+The trade-off is that onrecord checks *wording*, not *meaning*. It answers "did the customer say these words, in this order?" and nothing more (see Limits).
 
 ## What counts as the same text
 
@@ -53,7 +53,7 @@ A quote gets one of three statuses. When pieces disagree, the worst wins: `rejec
 - **rejected**: some piece is missing, out of order, or too far away. The report shows the closest real passage, found by sliding a window over the source and scoring it with `difflib`.
 - **too_short**: nothing contradicts the quote, but at least one piece is too short to prove anything. It is never shown as verified and is listed separately.
 
-Rejection rate = rejected ÷ (verified + rejected). `receipts check` exits 1 on any rejection (or above `--max-rejection-rate`), 0 otherwise; `--strict` also fails on too-short quotes; 2 means the input could not be read.
+Rejection rate = rejected ÷ (verified + rejected). `onrecord check` exits 1 on any rejection (or above `--max-rejection-rate`), 0 otherwise; `--strict` also fails on too-short quotes; 2 means the input could not be read.
 
 ## Languages
 
@@ -61,7 +61,7 @@ The rules are script-aware rather than English-specific. Whether a piece is "spa
 
 ## Limits and threat model
 
-receipts is a guard against **careless or overconfident extraction**, not against an adversary trying to fool it.
+onrecord is a guard against **careless or overconfident extraction**, not against an adversary trying to fool it.
 
 - It does not prove meaning. A quote that uses `…` to skip a "not" can pass if the remaining pieces are long enough and close together. Read quotes that use elisions with that in mind.
 - The `insight` summary is the agent's own words and is not checked; only `quote` is.
@@ -70,7 +70,7 @@ receipts is a guard against **careless or overconfident extraction**, not agains
 
 ## Interfaces
 
-- `receipts.match`: the checker core, standard library only.
-- `receipts check` / `report` / `demo` / `schema`: the CLI.
-- `receipts-mcp`: an MCP server (stdio, or streamable HTTP with `--http`) exposing `check_quotes`, `build_report` and `list_categories`. Inline input is capped at 2 MB per call; for larger batches run it locally and pass `sources_dir`. In `--http` mode the tools have no path parameters at all, so a remote caller can never make the server read its own disk.
-- `skills/receipts/SKILL.md`: the extraction procedure for Claude Code, Codex and any agent that reads Agent Skills.
+- `onrecord.match`: the checker core, standard library only.
+- `onrecord check` / `report` / `demo` / `schema`: the CLI.
+- `onrecord-mcp`: an MCP server (stdio, or streamable HTTP with `--http`) exposing `check_quotes`, `build_report` and `list_categories`. Inline input is capped at 2 MB per call; for larger batches run it locally and pass `sources_dir`. In `--http` mode the tools have no path parameters at all, so a remote caller can never make the server read its own disk.
+- `skills/onrecord/SKILL.md`: the extraction procedure for Claude Code, Codex and any agent that reads Agent Skills.

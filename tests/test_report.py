@@ -1,9 +1,9 @@
 import json
 
-from receipts.check import check_extracts
-from receipts.report import build_report, render_markdown
-from receipts.schema import Insight, load_categories
-from receipts.sources import Source
+from onrecord.check import check_extracts
+from onrecord.report import build_report, render_markdown
+from onrecord.schema import Insight, load_categories
+from onrecord.sources import Source
 
 SOURCES = {
     "a": Source("a", "honestly the price is way too high for a team our size", "a.txt"),

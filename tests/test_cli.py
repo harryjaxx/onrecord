@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from receipts.cli import main
+from onrecord.cli import main
 
 SOURCE = "we were quoted almost double by the other lot, so price is way too expensive"
 
@@ -81,3 +81,16 @@ def test_empty_source_warns(project, capsys):
     (project / "sources" / "blank.txt").write_text("   ", encoding="utf-8")
     main(["check", str(project / "sources"), str(project / "extracts")])
     assert "blank" in capsys.readouterr().err
+
+
+def test_piping_into_head_is_quiet():
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    exe = Path(sys.executable).parent / "onrecord"
+    out = subprocess.run(
+        f'"{exe}" demo | head -1', check=False, shell=True, capture_output=True, text=True
+    )
+    assert out.stdout.startswith("VOICE OF CUSTOMER")
+    assert "BrokenPipeError" not in out.stderr

@@ -5,11 +5,11 @@ from dataclasses import asdict
 from importlib import resources
 from pathlib import Path
 
-from receipts.check import check_extracts
-from receipts.schema import load_categories, load_extracts
-from receipts.sources import load_sources
+from onrecord.check import check_extracts
+from onrecord.schema import load_categories, load_extracts
+from onrecord.sources import load_sources
 
-EXAMPLES = Path(str(resources.files("receipts").joinpath("examples")))
+EXAMPLES = Path(str(resources.files("onrecord").joinpath("examples")))
 
 
 def _run():

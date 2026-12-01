@@ -1,4 +1,4 @@
-from receipts.match import MatchConfig, is_unspaced, span_too_short, split_spans
+from onrecord.match import MatchConfig, is_unspaced, span_too_short, split_spans
 
 
 def test_split_on_dots_and_drop_brackets():

@@ -1,9 +1,10 @@
-"""receipts command-line tool."""
+"""onrecord command-line tool."""
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from dataclasses import asdict
 from importlib import resources
@@ -33,10 +34,10 @@ def _inputs(p: argparse.ArgumentParser) -> None:
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="receipts",
+        prog="onrecord",
         description="Voice-of-customer insights where every quote is checked against its source.",
     )
-    parser.add_argument("--version", action="version", version=f"receipts {__version__}")
+    parser.add_argument("--version", action="version", version=f"onrecord {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
     check = sub.add_parser("check", help="Verify every quote; exit 1 if any is rejected")
@@ -67,7 +68,7 @@ def _run(args: argparse.Namespace):
     sources = load_sources(args.sources, csv_id_col=args.csv_id_col, csv_text_col=args.csv_text_col)
     for source in sources.values():
         if not source.text.strip():
-            print(f"receipts: warning: source '{source.id}' has no text", file=sys.stderr)
+            print(f"onrecord: warning: source '{source.id}' has no text", file=sys.stderr)
     insights = load_extracts(args.extracts, categories)
     if not insights:
         raise SchemaError(f"no quotes found in {args.extracts}: nothing was checked")
@@ -85,11 +86,11 @@ def _results_json(checked, summary) -> dict:
 
 
 def _demo_args() -> argparse.Namespace:
-    root = Path(str(resources.files("receipts").joinpath("examples")))
+    root = Path(str(resources.files("onrecord").joinpath("examples")))
     return _parser().parse_args(["report", str(root / "sources"), str(root / "extracts")])
 
 
-def main(argv: list[str] | None = None) -> int:
+def _main(argv: list[str] | None) -> int:
     args = _parser().parse_args(argv)
     try:
         if args.command == "schema":
@@ -99,7 +100,7 @@ def main(argv: list[str] | None = None) -> int:
             args = _demo_args()
         checked, summary, categories, sources = _run(args)
     except (SchemaError, SourceError) as exc:
-        print(f"receipts: error: {exc}", file=sys.stderr)
+        print(f"onrecord: error: {exc}", file=sys.stderr)
         return 2
 
     if args.command == "check":
@@ -119,6 +120,16 @@ def main(argv: list[str] | None = None) -> int:
     else:
         print(markdown, end="")
     return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    try:
+        code = _main(argv)
+        sys.stdout.flush()
+        return code
+    except BrokenPipeError:  # e.g. `onrecord demo | head`: the reader left early, not an error
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        return 0
 
 
 if __name__ == "__main__":  # pragma: no cover
