@@ -20,7 +20,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-mcp = ["mcp>=1.9"]
+mcp = ["mcp>=2.0,<3"]
 dev = ["pytest>=8", "hypothesis>=6.100", "coverage>=7.5", "ruff>=0.6"]
 
 [project.scripts]

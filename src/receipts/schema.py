@@ -83,21 +83,25 @@ def _parse_file(path: Path, allowed: set[str]) -> list[Insight]:
         data = json.loads(path.read_text(encoding="utf-8-sig"))
     except (OSError, json.JSONDecodeError) as exc:
         raise SchemaError(f"{path.name}: not valid JSON ({exc})") from exc
+    return _parse_data(data, path.name, allowed)
+
+
+def _parse_data(data: object, where: str, allowed: set[str]) -> list[Insight]:
     if not isinstance(data, dict) or not isinstance(data.get("source_id"), str):
-        raise SchemaError(f"{path.name}: needs a string 'source_id'")
+        raise SchemaError(f"{where}: needs a string 'source_id'")
     if not isinstance(data.get("insights"), list):
-        raise SchemaError(f"{path.name}: needs an 'insights' list")
+        raise SchemaError(f"{where}: needs an 'insights' list")
     insights = []
     for n, item in enumerate(data["insights"]):
-        where = f"{path.name} insights[{n}]"
+        loc = f"{where} insights[{n}]"
         if not isinstance(item, dict):
-            raise SchemaError(f"{where}: must be an object")
+            raise SchemaError(f"{loc}: must be an object")
         missing = [k for k in _REQUIRED if not isinstance(item.get(k), str)]
         if missing:
-            raise SchemaError(f"{where}: missing or non-string {', '.join(missing)}")
+            raise SchemaError(f"{loc}: missing or non-string {', '.join(missing)}")
         if item["category"] not in allowed:
             raise SchemaError(
-                f"{where}: unknown category '{item['category']}' "
+                f"{loc}: unknown category '{item['category']}' "
                 f"(allowed: {', '.join(sorted(allowed))})"
             )
         insights.append(
@@ -111,6 +115,14 @@ def _parse_file(path: Path, allowed: set[str]) -> list[Insight]:
             )
         )
     return insights
+
+
+
+def parse_extract(
+    data: dict, categories: list[Category], where: str = "inline"
+) -> list[Insight]:
+    """Validate one extract object (the JSON a file would hold) into insights."""
+    return _parse_data(data, where, {c.key for c in categories})
 
 
 def load_extracts(path: Path, categories: list[Category]) -> list[Insight]:

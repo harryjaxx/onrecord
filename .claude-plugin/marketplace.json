@@ -1,0 +1,14 @@
+{
+  "name": "receipts",
+  "description": "receipts: voice-of-customer insights where every quote is verified against its source.",
+  "owner": {
+    "name": "Harry Otuechere"
+  },
+  "plugins": [
+    {
+      "name": "receipts",
+      "source": "./",
+      "description": "Voice-of-customer insights with verified quotes."
+    }
+  ]
+}
