@@ -7,7 +7,9 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from collections.abc import Iterator
 from dataclasses import dataclass
+from typing import Literal
 
 
 @dataclass(frozen=True)
@@ -110,3 +112,85 @@ def span_too_short(span: str, cfg: MatchConfig) -> bool:
     if is_unspaced(span):
         return len(text.replace(" ", "")) < cfg.min_chars_unspaced
     return len(text.split()) < cfg.min_words
+
+
+Status = Literal["verified", "rejected", "too_short"]
+
+
+@dataclass(frozen=True)
+class QuoteResult:
+    """Outcome for one quote. ``spans`` are (start, end) offsets into the source text."""
+
+    status: Status
+    spans: tuple[tuple[int, int], ...] = ()
+    reason: str | None = None
+    closest: str | None = None
+    similarity: float | None = None
+
+
+def _occurrences(hay: str, needle: str, spaced: bool, begin: int) -> Iterator[int]:
+    """Every start of ``needle`` in ``hay`` at or after ``begin``. For spaced scripts the
+    match must sit on word boundaries, so "rice" never matches inside "price"."""
+    start = hay.find(needle, begin)
+    while start != -1:
+        end = start + len(needle)
+        if not spaced or (
+            (start == 0 or hay[start - 1] == " ") and (end == len(hay) or hay[end] == " ")
+        ):
+            yield start
+        start = hay.find(needle, start + 1)
+
+
+def _find_in_order(
+    hay: str, needles: list[tuple[str, bool]], max_gap: float
+) -> list[tuple[int, int]] | None:
+    """Depth-first search over all occurrences: one per needle, in order, each starting
+    within ``max_gap`` characters of the previous one's end."""
+
+    def search(k: int, prev_end: int) -> list[tuple[int, int]] | None:
+        if k == len(needles):
+            return []
+        needle, spaced = needles[k]
+        for start in _occurrences(hay, needle, spaced, prev_end):
+            if k > 0 and start - prev_end > max_gap:
+                break  # occurrences ascend, so every later one is further away
+            rest = search(k + 1, start + len(needle))
+            if rest is not None:
+                return [(start, start + len(needle))] + rest
+        return None
+
+    return search(0, 0)
+
+
+def _why_rejected(hay: str, needles: list[tuple[str, bool]], cfg: MatchConfig) -> str:
+    if any(next(_occurrences(hay, n, s, 0), None) is None for n, s in needles):
+        return "not found in source"
+    if _find_in_order(hay, needles, float("inf")) is not None:
+        return f"gap over {cfg.max_gap} characters"
+    return "spans out of order"
+
+
+def check_quote(quote: str, source: str, cfg: MatchConfig = MatchConfig()) -> QuoteResult:
+    """Verify one quote against its own source. Deterministic; no closest-passage search."""
+    if not normalise(quote).text:
+        return QuoteResult("too_short", reason="empty quote")
+    spans = split_spans(quote)
+    if not spans:
+        return QuoteResult("rejected", reason="only bracketed text")
+    short = [s for s in spans if span_too_short(s, cfg)]
+    needles = [
+        (normalise(s, fold_accents=cfg.fold_accents).text, not is_unspaced(s))
+        for s in spans
+        if not span_too_short(s, cfg)
+    ]
+    src = normalise(source, fold_accents=cfg.fold_accents)
+    found: list[tuple[int, int]] = []
+    if needles:
+        match = _find_in_order(src.text, needles, cfg.max_gap)
+        if match is None:
+            return QuoteResult("rejected", reason=_why_rejected(src.text, needles, cfg))
+        found = match
+    if short:
+        return QuoteResult("too_short", reason=f"span too short: {short[0]}")
+    offsets = tuple((src.index[s], src.index[e - 1] + 1) for s, e in found)
+    return QuoteResult("verified", spans=offsets)
