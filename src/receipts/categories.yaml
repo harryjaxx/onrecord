@@ -1,0 +1,16 @@
+# Insight categories the agent tags each extract with. Edit freely or pass your own file.
+- key: objection
+  label: Objections
+  description: Reasons the customer hesitates or pushes back (price, risk, effort, timing).
+- key: pain_point
+  label: Pain points
+  description: Problems the customer has today that the product could solve.
+- key: buying_reason
+  label: Buying reasons
+  description: Why the customer is buying, or would buy.
+- key: competitor_mention
+  label: Competitor mentions
+  description: Alternatives the customer names or compares against, including doing nothing.
+- key: feature_request
+  label: Feature requests
+  description: Capabilities the customer asks for or says are missing.
