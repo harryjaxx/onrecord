@@ -1,0 +1,15 @@
+Rep: Good morning, Tom. You asked for a second call to talk about rollout. What's on your mind?
+Customer: Mostly the effort. My team is stretched thin, and when I hear migration I think of a project that eats three months. We tried switching tools two years ago, and half of the data never came across properly.
+Rep: What went wrong last time?
+Customer: The old vendor handed us a spreadsheet template and told us to fill it in ourselves. It was a nightmare. We ended up with duplicate records, and people stopped trusting the new system.
+Rep: We run a dry import first, so you can compare the old and new counts before anyone switches over.
+Customer: A dry run would help a lot. I'd want to see the counts match to the last row.
+Rep: We can do that. What other tools does the team rely on?
+Customer: Our finance people live in Plovera, and engineering uses a ticket system. Finance will resist any change unless they can see their current dashboards inside the new tool.
+Rep: We have a Plovera import for dashboards, and it keeps the chart types and the filters.
+Customer: That's a good selling point, honestly. Finance is my hardest audience.
+Rep: And on support?
+Customer: Support matters to me. When something breaks the night before a board meeting, I need a person, not a chatbot. Our current vendor takes two days to answer.
+Rep: On the business plan you get a named contact and a four hour response time.
+Customer: Four hours is very good. I will take that to my manager. Can you send a written summary of the migration steps?
+Rep: Yes, by end of day.

@@ -1,0 +1,35 @@
+{
+  "source_id": "call-ja-02",
+  "insights": [
+    {
+      "category": "pain_point",
+      "insight": "Wrong figures reported to the board",
+      "quote": "役員会で誤った数字を報告してしまいました",
+      "theme": "reporting"
+    },
+    {
+      "category": "buying_reason",
+      "insight": "New hires need a month to learn",
+      "quote": "新入社員が数字の仕組みを理解するのに一か月かかる",
+      "theme": "onboarding"
+    },
+    {
+      "category": "competitor_mention",
+      "insight": "Plovera too complex",
+      "quote": "他社製品のPloveraは設定が複雑で、使いこなせる社員が二人しかいませんでした",
+      "theme": "onboarding"
+    },
+    {
+      "category": "pain_point",
+      "insight": "Slow vendor support",
+      "quote": "サポートも返事が遅くて困りました",
+      "theme": "support"
+    },
+    {
+      "category": "feature_request",
+      "insight": "Mobile reports",
+      "quote": "スマートフォンで報告書を見られる機能も必要です",
+      "theme": "reporting"
+    }
+  ]
+}

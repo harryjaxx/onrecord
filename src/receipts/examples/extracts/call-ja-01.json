@@ -1,0 +1,35 @@
+{
+  "source_id": "call-ja-01",
+  "insights": [
+    {
+      "category": "pain_point",
+      "insight": "Manual copying from three systems",
+      "quote": "毎週月曜日に、担当者が三つのシステムから数字をコピーして、表計算ソフトにまとめています",
+      "theme": "reporting"
+    },
+    {
+      "category": "objection",
+      "insight": "Budget is tight",
+      "quote": "一番の心配は価格です。今年度の予算がかなり厳しく",
+      "theme": "price"
+    },
+    {
+      "category": "objection",
+      "insight": "Needs four years of data migrated",
+      "quote": "過去四年分のデータを移行できるかどうかも重要です",
+      "theme": "migration"
+    },
+    {
+      "category": "objection",
+      "insight": "Would stay put if migration is slow",
+      "quote": "移行に時間がかかりすぎるなら、今のまま表計算ソフトを使い続けたいです",
+      "theme": "migration"
+    },
+    {
+      "category": "objection",
+      "insight": "Security review takes time",
+      "quote": "セキュリティ審査には約二か月かかります",
+      "theme": "security"
+    }
+  ]
+}

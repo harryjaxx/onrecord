@@ -1,0 +1,12 @@
+Rep: Thanks for making time, Dana. I'd like to start with what is going on in your team's reporting today.
+Customer: Sure. Every Monday my analysts spend about six hours copying numbers out of our ticket system and into spreadsheets. By the time the weekly report reaches leadership, the numbers are already two days old.
+Rep: That's a common story. Tarnwick connects to the ticket system directly and refreshes the report every hour.
+Customer: That would be a big change for us. The honest truth is that I'm worried about the price. Our budget this year is tight, and the quote you sent is almost double what we pay for our current tools.
+Customer: Right now we use Plovera for dashboards, plus a lot of spreadsheets. Plovera is cheaper per seat, but nobody trusts its numbers because the filters reset every time someone opens a board.
+Customer: Now, something I haven't mentioned yet. Last quarter we had a reorganisation, and half of my team moved to a different department. We had to rebuild every single report by hand, which took three weeks, and during those three weeks nobody could answer basic questions about open work. I never want to be in that position again, so whatever we choose has to survive a reorganisation without anybody rebuilding anything from scratch.
+Rep: Tarnwick reports are built on teams and tags rather than on named people, so a reorganisation only means updating the team list.
+Customer: That sounds right. Let me tell you about the other thing, which is the migration. We have four years of history, and I cannot afford to lose it. If we have to start from zero, I would rather stay with spreadsheets.
+Rep: We import history with a guided tool, and most customers finish in under two weeks.
+Customer: Two weeks is fine, as long as nobody on my team has to stop working while it happens.
+Customer: One more thing before we wrap up. I need the weekly report to arrive as an email at seven on Monday morning, without anyone pressing a button. If you can do that, then honestly the price becomes a smaller problem, because I'd get six hours of analyst time back every single week.
+Rep: Scheduled delivery is built in. I'll send over a revised quote and a migration plan today.

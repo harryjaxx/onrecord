@@ -1,0 +1,35 @@
+{
+  "source_id": "call-01",
+  "insights": [
+    {
+      "category": "pain_point",
+      "insight": "Analysts lose six hours a week copying data into spreadsheets",
+      "quote": "Every Monday my analysts spend about six hours copying numbers out of our ticket system and into spreadsheets",
+      "theme": "reporting"
+    },
+    {
+      "category": "objection",
+      "insight": "Tight budget makes the quote hard to accept",
+      "quote": "I'm worried about the price. Our budget this year is tight",
+      "theme": "price"
+    },
+    {
+      "category": "competitor_mention",
+      "insight": "Plovera is cheaper but its numbers are not trusted",
+      "quote": "Plovera is cheaper per seat, but nobody trusts its numbers because the filters reset every time someone opens a board",
+      "theme": "price"
+    },
+    {
+      "category": "objection",
+      "insight": "Cannot risk losing four years of history",
+      "quote": "We have four years of history, and I cannot afford to lose it",
+      "theme": "migration"
+    },
+    {
+      "category": "buying_reason",
+      "insight": "Reclaiming analyst time would outweigh the price concern",
+      "quote": "The honest truth is that I'm worried about the price … the price becomes a smaller problem, because I'd get six hours of analyst time back every single week",
+      "theme": "price"
+    }
+  ]
+}

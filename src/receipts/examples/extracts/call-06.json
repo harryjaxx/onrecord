@@ -1,0 +1,47 @@
+{
+  "source_id": "call-06",
+  "insights": [
+    {
+      "category": "pain_point",
+      "insight": "Health data scattered, usage drop missed",
+      "quote": "the account health numbers lived in three different places and nobody noticed that usage had dropped",
+      "theme": "reporting"
+    },
+    {
+      "category": "pain_point",
+      "insight": "Orphaned dashboards nobody dares to touch",
+      "quote": "nobody knows how her dashboards work. Nobody wants to touch them in case something breaks",
+      "theme": "onboarding"
+    },
+    {
+      "category": "pain_point",
+      "insight": "Could not explain own figure in an audit",
+      "quote": "We had a rough audit last year because we could not explain one of our own figures",
+      "theme": "security"
+    },
+    {
+      "category": "objection",
+      "insight": "Budget year deadline",
+      "quote": "Our budget year restarts in March. If we sign before then, we can use this year's money",
+      "theme": "timing"
+    },
+    {
+      "category": "feature_request",
+      "insight": "Customer health score",
+      "quote": "Can we have a customer health score, built from usage, tickets and invoices, and shown as a single number per account",
+      "theme": "reporting"
+    },
+    {
+      "category": "buying_reason",
+      "insight": "Wants one view of customer health",
+      "quote": "ngle view of customer health before that happens again",
+      "theme": "reporting"
+    },
+    {
+      "category": "buying_reason",
+      "insight": "Documented reports are valued",
+      "quote": "a big deal",
+      "theme": "reporting"
+    }
+  ]
+}

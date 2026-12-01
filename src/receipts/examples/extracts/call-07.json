@@ -1,0 +1,40 @@
+{
+  "source_id": "call-07",
+  "insights": [
+    {
+      "category": "pain_point",
+      "insight": "Manual Friday exports",
+      "quote": "We export from our tools every Friday and paste it all together",
+      "theme": "reporting",
+      "timestamp": "00:00:08"
+    },
+    {
+      "category": "competitor_mention",
+      "insight": "Plovera charts nice, data hard to connect",
+      "quote": "The charts looked nice, but connecting our data was painful",
+      "theme": "integrations",
+      "timestamp": "00:00:27"
+    },
+    {
+      "category": "pain_point",
+      "insight": "Integration took two weeks and broke",
+      "quote": "Our engineer spent two weeks on the integration and it still broke twice",
+      "theme": "integrations",
+      "timestamp": "00:00:36"
+    },
+    {
+      "category": "objection",
+      "insight": "No big annual contract before seeing it work",
+      "quote": "I can't justify a big annual contract before we have seen it working with our own data",
+      "theme": "price",
+      "timestamp": "00:00:56"
+    },
+    {
+      "category": "feature_request",
+      "insight": "Account-free shared links",
+      "quote": "can reports be shared with a client through a link, without them needing to create an account",
+      "theme": "reporting",
+      "timestamp": "00:01:09"
+    }
+  ]
+}

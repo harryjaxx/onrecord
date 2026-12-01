@@ -1,0 +1,14 @@
+Rep: Hello Elena. Thanks for coming back to us after the trial.
+Customer: Happy to. The trial went well overall, and my team liked the interface. But I have some concerns I need to raise before I can sign.
+Rep: Please go ahead.
+Customer: First, the pricing page says the reporting add-on costs extra, and that is a surprise. In the demo it was shown as part of the main product. I would rather have one clear price than a base fee plus extras.
+Rep: I'm sorry for the confusion. The add-on covers scheduled reports and custom branding, and I can bundle it into the business plan for you.
+Customer: Bundled would solve it. Second, the integration with our billing system. Your connector only reads invoices, and we need it to read payment status as well. Without payment status, my finance team cannot use the dashboard at all.
+Rep: Payment status is on our near-term list. Would a CSV upload work in the meantime?
+Customer: A CSV upload every day is not great, but we could live with it for a quarter, if it truly arrives in the roadmap.
+Rep: I'll get you a firm date from our product team.
+Customer: Third, and this is more of a wish. We would love an alert when a number moves more than ten percent in a day. Our current spreadsheet obviously cannot do that, and a few times we noticed a problem a week late.
+Rep: Threshold alerts are available on the business plan.
+Customer: Oh, that's good news. That alone could justify the upgrade, because a week of delay on a billing problem costs us real money.
+Rep: Shall I prepare a proposal with the bundle?
+Customer: Yes please. If the payment status date is credible, I expect we can sign this month.

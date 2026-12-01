@@ -1,0 +1,11 @@
+{
+  "source_id": "rev-01",
+  "insights": [
+    {
+      "category": "buying_reason",
+      "insight": "Fast setup",
+      "quote": "Setup took an afternoon, not a month",
+      "theme": "onboarding"
+    }
+  ]
+}

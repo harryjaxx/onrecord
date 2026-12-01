@@ -1,0 +1,41 @@
+{
+  "source_id": "call-de-01",
+  "insights": [
+    {
+      "category": "pain_point",
+      "insight": "Monthly manual copying from three systems",
+      "quote": "Jeden Monat kopieren wir Zahlen aus drei verschiedenen Systemen in eine Tabelle",
+      "theme": "reporting"
+    },
+    {
+      "category": "objection",
+      "insight": "Budget almost used up",
+      "quote": "Meine größte Sorge ist allerdings der Preis, denn unser Budget für dieses Jahr ist schon fast aufgebraucht",
+      "theme": "price"
+    },
+    {
+      "category": "feature_request",
+      "insight": "Needs accounting interface",
+      "quote": "Wichtig ist außerdem die Schnittstelle zu unserem Buchhaltungssystem",
+      "theme": "integrations"
+    },
+    {
+      "category": "feature_request",
+      "insight": "Presentation export wanted",
+      "quote": "Unsere Geschäftsführung möchte außerdem eine Präsentation fur die Quartalsrunde",
+      "theme": "reporting"
+    },
+    {
+      "category": "competitor_mention",
+      "insight": "Plovera too complicated",
+      "quote": "Wir verwenden bisher Plovera, aber die Bedienung ist so kompliziert, dass nur zwei Kollegen damit arbeiten können",
+      "theme": "onboarding"
+    },
+    {
+      "category": "objection",
+      "insight": "Data protection review takes weeks",
+      "quote": "Bevor wir entscheiden, muss unsere Datenschutzbeauftragte alles prüfen",
+      "theme": "security"
+    }
+  ]
+}

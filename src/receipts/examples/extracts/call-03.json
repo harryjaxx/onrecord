@@ -1,0 +1,35 @@
+{
+  "source_id": "call-03",
+  "insights": [
+    {
+      "category": "pain_point",
+      "insight": "Wants one shared set of numbers",
+      "quote": "One place where everyone sees the same numbers",
+      "theme": "reporting"
+    },
+    {
+      "category": "competitor_mention",
+      "insight": "Plovera demo looked like it needed a consultant",
+      "quote": "I did look at Plovera as well, and the demo was impressive, but the setup looked like it needed a consultant",
+      "theme": "onboarding"
+    },
+    {
+      "category": "objection",
+      "insight": "No budget or time for a complex tool",
+      "quote": "We do not have the budget for a consultant or the time to learn a complicated tool",
+      "theme": "onboarding"
+    },
+    {
+      "category": "feature_request",
+      "insight": "Slide export to avoid retyping",
+      "quote": "Our director likes to present from slides … and I do not want to retype everything",
+      "theme": "reporting"
+    },
+    {
+      "category": "objection",
+      "insight": "Pricing may not scale past eight seats",
+      "quote": "The per seat pricing is fine for eight people. If we grew to thirty, I would have to look again, and we would probably switch to Plovera",
+      "theme": "price"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "source_id": "call-de-02",
+  "insights": [
+    {
+      "category": "pain_point",
+      "insight": "Overwritten formula shown to a client",
+      "quote": "weil jemand eine Formel in der Tabelle überschrieben hatte",
+      "theme": "reporting"
+    },
+    {
+      "category": "buying_reason",
+      "insight": "Faster onboarding",
+      "quote": "neue Kollegen schneller verstehen, wie die Zahlen entstehen",
+      "theme": "onboarding"
+    },
+    {
+      "category": "objection",
+      "insight": "Lost half the data last switch",
+      "quote": "wir haben vier Jahre Daten, und beim letzten Wechsel ist die Hälfte verloren gegangen",
+      "theme": "migration"
+    },
+    {
+      "category": "pain_point",
+      "insight": "Needs a person at night",
+      "quote": "wenn nachts vor einer Sitzung etwas nicht funktioniert, brauche ich einen Menschen am Telefon",
+      "theme": "support"
+    }
+  ]
+}

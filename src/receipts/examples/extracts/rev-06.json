@@ -1,0 +1,11 @@
+{
+  "source_id": "rev-06",
+  "insights": [
+    {
+      "category": "feature_request",
+      "insight": "Read-only mobile",
+      "quote": "Mobile view is clumsy. I can read reports on my phone, but I cannot edit anything",
+      "theme": "reporting"
+    }
+  ]
+}

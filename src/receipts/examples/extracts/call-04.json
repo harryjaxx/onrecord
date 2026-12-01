@@ -1,0 +1,41 @@
+{
+  "source_id": "call-04",
+  "insights": [
+    {
+      "category": "objection",
+      "insight": "Fears migration will take months",
+      "quote": "when I hear migration I think of a project that eats three months",
+      "theme": "migration"
+    },
+    {
+      "category": "pain_point",
+      "insight": "Last migration lost half the data",
+      "quote": "half of the data never came across properly",
+      "theme": "migration"
+    },
+    {
+      "category": "buying_reason",
+      "insight": "Dry-run import builds trust",
+      "quote": "A dry run would help a lot. I'd want to see the counts match to the last row",
+      "theme": "migration"
+    },
+    {
+      "category": "feature_request",
+      "insight": "Finance needs its current dashboards imported",
+      "quote": "Finance will resist any change unless they can see their current dashboards inside the new tool",
+      "theme": "integrations"
+    },
+    {
+      "category": "pain_point",
+      "insight": "Current vendor is slow to respond",
+      "quote": "Our current vendor takes two days to answer … When something breaks the night before a board meeting",
+      "theme": "support"
+    },
+    {
+      "category": "pain_point",
+      "insight": "Needs a human when something breaks",
+      "quote": "I need a person, not a chatbot",
+      "theme": "support"
+    }
+  ]
+}

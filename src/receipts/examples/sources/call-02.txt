@@ -1,0 +1,15 @@
+Rep: Hi Marcus, thanks for joining. Last time you mentioned a security review. Where does that stand?
+Customer: It's the main blocker right now. Our security team will not approve any new vendor without a SOC 2 report and a signed data processing agreement. They also want to know where the data is stored.
+Rep: We hold a current SOC 2 Type II report, and you can choose between a US and an EU region.
+Customer: Good, the EU region matters for us. How long does the review usually take on your side?
+Rep: If your team sends the questionnaire this week, we normally return it within three working days.
+Customer: Okay. Our timeline is also a problem. We want to be live before the end of the quarter, because our planning cycle starts in January, and I do not want to run the old process through another planning cycle.
+Rep: Understood. What does the old process look like?
+Customer: Honestly, it's a shared spreadsheet with forty tabs. Nobody knows who last edited what, and twice this year somebody overwrote a formula and we presented wrong figures to the board.
+Rep: That's the exact situation our audit trail is designed for. Every change is logged with a name and a time.
+Customer: That would be a real selling point for my director. She asked me last week how we could prove which numbers were right.
+Rep: Do you need integrations for the rollout?
+Customer: Yes. We use a single sign on provider, and everyone has to log in through it. Without that, the security team will say no immediately. We also need a connection to our data warehouse.
+Rep: Single sign on is included on the business plan, and the warehouse connector is available today.
+Customer: Then the remaining question is whether we can start with a small pilot. Maybe ten people for a month.
+Rep: Absolutely. A pilot is the way most teams begin.

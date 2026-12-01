@@ -1,0 +1,11 @@
+{
+  "source_id": "rev-13",
+  "insights": [
+    {
+      "category": "buying_reason",
+      "insight": "Audit trail",
+      "quote": "The audit trail is the reason we bought it",
+      "theme": "security"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "source_id": "call-02",
+    "quote": "twice this year somebody overwrote a formula and we presented wrong figures to the committee",
+    "kind": "swapped word"
+  },
+  {
+    "source_id": "call-03",
+    "quote": "The per seat pricing is fine for eight people. If we grew to thirty, I would have to look again, and we would probably switch to Plovera",
+    "kind": "invented clause appended"
+  },
+  {
+    "source_id": "call-01",
+    "quote": "The honest truth is that I'm worried about the price … the price becomes a smaller problem, because I'd get six hours of analyst time back every single week",
+    "kind": "stitched across the call"
+  },
+  {
+    "source_id": "call-04",
+    "quote": "Our current vendor takes two days to answer … When something breaks the night before a board meeting",
+    "kind": "out-of-order elision"
+  },
+  {
+    "source_id": "call-de-01",
+    "quote": "Unsere Geschäftsführung möchte außerdem eine Präsentation fur die Quartalsrunde",
+    "kind": "umlaut dropped"
+  },
+  {
+    "source_id": "call-ja-01",
+    "quote": "セキュリティ審査には約二か月かかります",
+    "kind": "one character changed"
+  },
+  {
+    "source_id": "call-05",
+    "quote": "We'd like to be notified if any figure changes by over ten percent in a single day",
+    "kind": "plausible paraphrase"
+  },
+  {
+    "source_id": "call-06",
+    "quote": "ngle view of customer health before that happens again",
+    "kind": "partial-word start"
+  }
+]

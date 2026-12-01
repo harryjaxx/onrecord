@@ -1,0 +1,92 @@
+{"source_id": "call-01", "quote": "Every Monday my analysts spend about six hours copying numbers out of our ticket system and into spreadsheets", "expected": "verified", "why": "en-exact-match"}
+{"source_id": "call-01", "quote": "EVERY MONDAY MY ANALYSTS SPEND ABOUT SIX HOURS COPYING NUMBERS", "expected": "verified", "why": "en-case-insensitive"}
+{"source_id": "call-01", "quote": "every monday, my analysts spend about six hours; copying numbers!", "expected": "verified", "why": "en-punctuation-ignored"}
+{"source_id": "call-01", "quote": "Plovera is cheaper per seat -- but nobody trusts its numbers!!", "expected": "verified", "why": "en-punctuation-symbols-ignored"}
+{"source_id": "call-01", "quote": "Every Monday my analysts spend about six hours … By the time the weekly report reaches leadership", "expected": "verified", "why": "en-elision-unicode-ellipsis"}
+{"source_id": "call-01", "quote": "Every Monday my analysts spend about six hours ... By the time the weekly report reaches leadership", "expected": "verified", "why": "en-elision-three-dots"}
+{"source_id": "call-01", "quote": "We have four years of history — I cannot afford to lose it", "expected": "verified", "why": "en-elision-spaced-em-dash"}
+{"source_id": "call-01", "quote": "We have four years of history, and I [Dana] cannot afford to lose it", "expected": "verified", "why": "en-brackets-ignored"}
+{"source_id": "call-01", "quote": "[We have four years of history]", "expected": "rejected", "why": "en-bracket-only"}
+{"source_id": "call-01", "quote": "I'd get six hours of analyst time back every single week … Every Monday my analysts spend about six hours", "expected": "rejected", "why": "en-out-of-order-elision"}
+{"source_id": "call-01", "quote": "I'm worried about the price … I'd get six hours of analyst time back every single week", "expected": "rejected", "why": "en-gap-over-400-stitch"}
+{"source_id": "call-01", "quote": "Our budget this year is tight … almost double what we pay for our current tools", "expected": "verified", "why": "en-gap-under-400-verified"}
+{"source_id": "call-01", "quote": "I'm worried about the cost. Our budget this year is tight", "expected": "rejected", "why": "en-swapped-word"}
+{"source_id": "call-01", "quote": "Every Monday my analysts spend about six long hours copying numbers", "expected": "rejected", "why": "en-inserted-word"}
+{"source_id": "call-01", "quote": "analysts spend about hours copying numbers out of our ticket system", "expected": "rejected", "why": "en-dropped-word"}
+{"source_id": "call-01", "quote": "orried about the price. Our budget this year is tight", "expected": "rejected", "why": "en-partial-word-start"}
+{"source_id": "call-01", "quote": "ice. Our budget this year is tight", "expected": "rejected", "why": "en-partial-word-price-suffix"}
+{"source_id": "call-01", "quote": "I'm worried about the pric", "expected": "rejected", "why": "en-partial-word-end"}
+{"source_id": "call-01", "quote": "six hours", "expected": "too_short", "why": "en-short-fragment"}
+{"source_id": "call-01", "quote": "yes, definitely", "expected": "too_short", "why": "en-short-filler"}
+{"source_id": "call-01", "quote": "", "expected": "too_short", "why": "en-empty-quote"}
+{"source_id": "call-01", "quote": "...!!  —", "expected": "too_short", "why": "en-punctuation-only"}
+{"source_id": "call-01", "quote": "Every Monday my analysts spend about six hours … into spreadsheets", "expected": "too_short", "why": "en-short-span-with-long-span"}
+{"source_id": "call-01", "quote": "This sentence was never said anywhere in the call at all … six hours", "expected": "rejected", "why": "en-missing-long-span-plus-short"}
+{"source_id": "call-01", "quote": "Nobody on the team ever mentioned a quarterly bonus scheme during this call", "expected": "rejected", "why": "en-fully-invented"}
+{"source_id": "call-01", "quote": "We have four years of history, and I cannot afford to lose it, so please keep every record", "expected": "rejected", "why": "en-appended-clause"}
+{"source_id": "call-01", "quote": "[the customer said] [nothing real]", "expected": "rejected", "why": "en-all-brackets-multi"}
+{"source_id": "call-02", "quote": "Our security team will not approve any new vendor without a SOC 2 report and a signed data processing agreement", "expected": "verified", "why": "en-exact-security"}
+{"source_id": "call-02", "quote": "twice this year somebody overwrote a formula and we presented wrong figures to the board", "expected": "verified", "why": "en-exact-board"}
+{"source_id": "call-02", "quote": "twice this year somebody overwrote a formula and we presented wrong figures to the committee", "expected": "rejected", "why": "en-swapped-board-committee"}
+{"source_id": "call-02", "quote": "EU region matters", "expected": "too_short", "why": "en-three-word-span"}
+{"source_id": "call-02", "quote": "We use a single sign on provider, and everyone has to log in through it", "expected": "verified", "why": "en-exact-sso"}
+{"source_id": "call-02", "quote": "a shared spreadsheet with forty tabs ... Nobody knows who last edited what", "expected": "verified", "why": "en-elision-short-gap"}
+{"source_id": "call-02", "quote": "a shared spreadsheet with forty tabs ... twice this year somebody overwrote a formula", "expected": "verified", "why": "en-elision-medium-gap"}
+{"source_id": "call-03", "quote": "I did look at Plovera as well, and the demo was impressive, but the setup looked like it needed a consultant", "expected": "verified", "why": "en-exact-competitor"}
+{"source_id": "call-03", "quote": "The per seat pricing is fine for eight people. If we grew to thirty, I would have to look again", "expected": "verified", "why": "en-exact-pricing"}
+{"source_id": "call-03", "quote": "The per seat pricing is fine for eight people. If we grew to thirty, I would have to look again, and we would probably switch to Plovera", "expected": "rejected", "why": "en-invented-clause-appended"}
+{"source_id": "call-03", "quote": "Our director likes to present from slides … and I do not want to retype everything", "expected": "verified", "why": "en-elision-slides"}
+{"source_id": "call-04", "quote": "A dry run would help a lot. I'd want to see the counts match to the last row", "expected": "verified", "why": "en-exact-dry-run"}
+{"source_id": "call-04", "quote": "Our current vendor takes two days to answer … When something breaks the night before a board meeting", "expected": "rejected", "why": "en-out-of-order-vendor"}
+{"source_id": "call-04", "quote": "When something breaks the night before a board meeting … Our current vendor takes two days to answer", "expected": "verified", "why": "en-in-order-vendor"}
+{"source_id": "call-05", "quote": "We would love an alert when a number moves more than ten percent in a day", "expected": "verified", "why": "en-exact-alert"}
+{"source_id": "call-05", "quote": "We'd like to be notified if any figure changes by over ten percent in a single day", "expected": "rejected", "why": "en-paraphrase-alert"}
+{"source_id": "call-06", "quote": "I want a single view of customer health before that happens again", "expected": "verified", "why": "en-exact-single-view"}
+{"source_id": "call-06", "quote": "ngle view of customer health before that happens again", "expected": "rejected", "why": "en-partial-word-single"}
+{"source_id": "call-06", "quote": "a big deal", "expected": "too_short", "why": "en-three-word-big-deal"}
+{"source_id": "call-06", "quote": "That's a big deal. We had a rough audit last year", "expected": "verified", "why": "en-exact-across-sentences"}
+{"source_id": "call-07", "quote": "Mostly by hand. We export from our tools every Friday and paste it all together", "expected": "verified", "why": "vtt-exact-two-line-cue"}
+{"source_id": "call-07", "quote": "can reports be shared with a client through a link, without them needing to create an account", "expected": "verified", "why": "vtt-quote-spans-two-cues"}
+{"source_id": "call-07", "quote": "I can't justify a big annual contract before we have seen it working with our own data", "expected": "verified", "why": "vtt-exact-single-cue"}
+{"source_id": "call-07", "quote": "I can't justify a small annual contract before we have seen it working with our own data", "expected": "rejected", "why": "vtt-swapped-word"}
+{"source_id": "call-07", "quote": "WEBVTT", "expected": "too_short", "why": "vtt-header-too-short"}
+{"source_id": "call-08", "quote": "We are in the middle of a system upgrade, and I can't take on another project until the spring at the earliest", "expected": "verified", "why": "vtt-quote-spans-cue-break"}
+{"source_id": "call-08", "quote": "Onboarding new analysts takes forever ... Nobody has written down how our reports work", "expected": "verified", "why": "vtt-elision"}
+{"source_id": "call-08", "quote": "Nobody has written down how our reports work ... Onboarding new analysts takes forever", "expected": "rejected", "why": "vtt-out-of-order"}
+{"source_id": "rev-13", "quote": "The audit trail is the reason we bought it", "expected": "verified", "why": "csv-exact-review"}
+{"source_id": "rev-02", "quote": "Great dashboards, but the price jumps sharply once you pass ten seats", "expected": "verified", "why": "csv-quoted-field-with-comma"}
+{"source_id": "rev-02", "quote": "the rice jumps sharply once you pass ten seats", "expected": "rejected", "why": "csv-word-boundary-rice"}
+{"source_id": "rev-10", "quote": "Good value for a small team", "expected": "verified", "why": "csv-five-word-span"}
+{"source_id": "rev-17", "quote": "Four stars", "expected": "too_short", "why": "csv-short-fragment"}
+{"source_id": "call-de-01", "quote": "Meine größte Sorge ist allerdings der Preis, denn unser Budget für dieses Jahr ist schon fast aufgebraucht", "expected": "verified", "why": "de-exact-umlauts"}
+{"source_id": "call-de-01", "quote": "MEINE GRÖSSTE SORGE IST ALLERDINGS DER PREIS", "expected": "verified", "why": "de-eszett-casefold-uppercase"}
+{"source_id": "call-de-01", "quote": "Meine grosste Sorge ist allerdings der Preis", "expected": "rejected", "why": "de-umlaut-dropped-grosste"}
+{"source_id": "call-de-01", "quote": "Unsere Geschäftsführung möchte außerdem eine Präsentation für die Quartalsrunde", "expected": "verified", "why": "de-exact-praesentation"}
+{"source_id": "call-de-01", "quote": "Unsere Geschäftsführung möchte außerdem eine Präsentation fur die Quartalsrunde", "expected": "rejected", "why": "de-umlaut-dropped-fur"}
+{"source_id": "call-de-01", "quote": "Unsere Geschaftsfuhrung mochte ausserdem eine Prasentation fur die Quartalsrunde", "expected": "rejected", "why": "de-all-accents-stripped"}
+{"source_id": "call-de-01", "quote": "Bevor wir entscheiden, muss unsere Datenschutzbeauftragte alles pruefen", "expected": "rejected", "why": "de-umlaut-transliterated"}
+{"source_id": "call-de-01", "quote": "Wichtig ist außerdem die Schnittstelle zu unserem Buchhaltungssystem", "expected": "verified", "why": "de-exact-schnittstelle"}
+{"source_id": "call-de-01", "quote": "Wichtig ist außerdem die Schnittstelle zu unserem Abrechnungssystem", "expected": "rejected", "why": "de-swapped-word"}
+{"source_id": "call-de-01", "quote": "Jeden Monat kopieren wir Zahlen ... in eine Tabelle", "expected": "too_short", "why": "de-short-span-with-elision"}
+{"source_id": "call-de-01", "quote": "Ein Pilotprojekt wäre für uns ideal ... Das Pilotprojekt ist kostenlos", "expected": "rejected", "why": "de-missing-span-after-elision"}
+{"source_id": "call-de-02", "quote": "wenn nachts vor einer Sitzung etwas nicht funktioniert, brauche ich einen Menschen am Telefon", "expected": "verified", "why": "de-exact-support"}
+{"source_id": "call-de-02", "quote": "wir haben vier Jahre Daten, und beim letzten Wechsel ist die Hälfte verloren gegangen", "expected": "verified", "why": "de-exact-migration"}
+{"source_id": "call-de-02", "quote": "wir haben vier Jahre Daten, und beim letzten Wechsel ist die Halfte verloren gegangen", "expected": "rejected", "why": "de-umlaut-dropped-haelfte"}
+{"source_id": "call-de-02", "quote": "Das war uns äußerst peinlich", "expected": "verified", "why": "de-exact-short-sentence"}
+{"source_id": "call-de-02", "quote": "Das war uns", "expected": "too_short", "why": "de-short-fragment"}
+{"source_id": "call-ja-01", "quote": "毎週月曜日に、担当者が三つのシステムから数字をコピーして、表計算ソフトにまとめています", "expected": "verified", "why": "ja-exact-match"}
+{"source_id": "call-ja-01", "quote": "毎週月曜日に、担当者が二つのシステムから数字をコピーして、表計算ソフトにまとめています", "expected": "rejected", "why": "ja-one-char-changed-kanji-number"}
+{"source_id": "call-ja-01", "quote": "一番の心配は価格です。今年度の予算がかなり厳しく", "expected": "verified", "why": "ja-exact-price"}
+{"source_id": "call-ja-01", "quote": "一番の心配は価格です。今年度の予算がかなり厳しい", "expected": "rejected", "why": "ja-one-char-changed-okurigana"}
+{"source_id": "call-ja-01", "quote": "一番の心配は価格です … 過去四年分のデータを移行できるかどうか", "expected": "verified", "why": "ja-elision-in-order"}
+{"source_id": "call-ja-01", "quote": "過去四年分のデータを移行できるかどうか … 一番の心配は価格です", "expected": "rejected", "why": "ja-out-of-order"}
+{"source_id": "call-ja-01", "quote": "価格です", "expected": "too_short", "why": "ja-short-fragment"}
+{"source_id": "call-ja-01", "quote": "セキュリティ審査には約一か月かかりますので", "expected": "verified", "why": "ja-exact-security"}
+{"source_id": "call-ja-01", "quote": "セキュリティ審査には約二か月かかりますので", "expected": "rejected", "why": "ja-one-char-changed-month"}
+{"source_id": "call-ja-01", "quote": "[過去四年分のデータ]", "expected": "rejected", "why": "ja-bracket-only"}
+{"source_id": "call-ja-02", "quote": "他社製品のPloveraは設定が複雑で、使いこなせる社員が二人しかいませんでした", "expected": "verified", "why": "ja-exact-mixed-script"}
+{"source_id": "call-ja-02", "quote": "他社製品のploveraは設定が複雑で、使いこなせる社員が二人しかいませんでした", "expected": "verified", "why": "ja-latin-case-insensitive"}
+{"source_id": "call-ja-02", "quote": "他社製品のPloveraは設定が複雑で、使いこなせる社員が三人しかいませんでした", "expected": "rejected", "why": "ja-one-char-changed-count"}
+{"source_id": "call-ja-02", "quote": "役員会で誤った数字を報告してしまいました", "expected": "verified", "why": "ja-exact-board"}
+{"source_id": "call-ja-02", "quote": "サポートも返事が遅くて困りました", "expected": "verified", "why": "ja-exact-support"}
+{"source_id": "call-ja-02", "quote": "サポート", "expected": "too_short", "why": "ja-four-character-fragment"}

@@ -1,0 +1,12 @@
+Vertrieb: Hallo Herr Schneider, schön, dass es heute klappt. Was war der Auslöser für Ihre Suche?
+Kunde: Im letzten Quartal haben wir bei einer Kundenpräsentation falsche Zahlen gezeigt, weil jemand eine Formel in der Tabelle überschrieben hatte. Das war uns äußerst peinlich.
+Vertrieb: Das tut mir leid. Bei Tarnwick wird jede Änderung mit Namen und Uhrzeit protokolliert.
+Kunde: Genau das brauchen wir. Außerdem möchten wir, dass neue Kollegen schneller verstehen, wie die Zahlen entstehen. Bisher dauert die Einarbeitung fast einen Monat.
+Vertrieb: Jede Kennzahl lässt sich in einfacher Sprache nachlesen, das verkürzt die Einarbeitung deutlich.
+Kunde: Ein Einwand bleibt aber. Die Umstellung macht mir Sorgen, denn wir haben vier Jahre Daten, und beim letzten Wechsel ist die Hälfte verloren gegangen.
+Vertrieb: Wir führen zuerst einen Probeimport durch, damit Sie alte und neue Zahlen vergleichen können.
+Kunde: Das beruhigt mich. Zuverlässiger Support ist mir ebenfalls wichtig, wenn nachts vor einer Sitzung etwas nicht funktioniert, brauche ich einen Menschen am Telefon.
+Vertrieb: Im Business-Tarif haben Sie einen festen Ansprechpartner mit vier Stunden Reaktionszeit.
+Kunde: Sehr gut. Wann könnten wir starten?
+Vertrieb: Wenn die Unterlagen diese Woche unterschrieben sind, ab dem ersten März.
+Kunde: Der erste März passt, danach beginnt bei uns die Planungsrunde nicht mehr so früh.

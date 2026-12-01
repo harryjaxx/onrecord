@@ -1,0 +1,33 @@
+{
+  "source_id": "call-08",
+  "insights": [
+    {
+      "category": "pain_point",
+      "insight": "Slow analyst onboarding",
+      "quote": "Onboarding new analysts takes forever. Nobody has written down how our reports work",
+      "theme": "onboarding",
+      "timestamp": "00:00:06"
+    },
+    {
+      "category": "buying_reason",
+      "insight": "Manager sees reporting as a black box",
+      "quote": "my manager wants to switch. She says the reporting is a black box",
+      "theme": "reporting",
+      "timestamp": "00:00:27"
+    },
+    {
+      "category": "objection",
+      "insight": "System upgrade blocks a new project",
+      "quote": "We are in the middle of a system upgrade, and I can't take on another project until the spring at the earliest",
+      "theme": "timing",
+      "timestamp": "00:00:41"
+    },
+    {
+      "category": "feature_request",
+      "insight": "Mobile access for directors",
+      "quote": "I also want mobile access, because our directors read reports on their phones",
+      "theme": "reporting",
+      "timestamp": "00:01:03"
+    }
+  ]
+}

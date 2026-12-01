@@ -51,7 +51,6 @@ def test_schema_prints_json(capsys):
     assert json.loads(capsys.readouterr().out)["required"] == ["source_id", "insights"]
 
 
-@pytest.mark.xfail(reason="bundled examples arrive in Task 9", strict=True)
 def test_demo(capsys):
     assert main(["demo"]) == 0
     assert capsys.readouterr().out.startswith("VOICE OF CUSTOMER")

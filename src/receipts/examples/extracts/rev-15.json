@@ -1,0 +1,11 @@
+{
+  "source_id": "rev-15",
+  "insights": [
+    {
+      "category": "buying_reason",
+      "insight": "SSO and security approval",
+      "quote": "Single sign on worked on the first try, and security approved it in a week",
+      "theme": "security"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "source_id": "call-05",
+  "insights": [
+    {
+      "category": "objection",
+      "insight": "Reporting add-on pricing was a surprise",
+      "quote": "I would rather have one clear price than a base fee plus extras",
+      "theme": "price"
+    },
+    {
+      "category": "feature_request",
+      "insight": "Billing connector must read payment status",
+      "quote": "Your connector only reads invoices, and we need it to read payment status as well",
+      "theme": "integrations"
+    },
+    {
+      "category": "feature_request",
+      "insight": "Wants threshold alerts",
+      "quote": "We'd like to be notified if any figure changes by over ten percent in a single day",
+      "theme": "reporting"
+    },
+    {
+      "category": "buying_reason",
+      "insight": "Alerts could justify the upgrade",
+      "quote": "That alone could justify the upgrade",
+      "theme": "reporting"
+    },
+    {
+      "category": "pain_point",
+      "insight": "Billing problems noticed a week late",
+      "quote": "a week of delay on a billing problem costs us real money",
+      "theme": "reporting"
+    }
+  ]
+}

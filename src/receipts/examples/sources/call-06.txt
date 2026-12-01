@@ -1,0 +1,14 @@
+Rep: Hi Sam, I know you have only twenty minutes, so let me get straight to the point. What brought you to Tarnwick?
+Customer: A bad quarter, to be honest. We missed a renewal because the account health numbers lived in three different places and nobody noticed that usage had dropped. I want a single view of customer health before that happens again.
+Rep: Do you track health anywhere today?
+Customer: Spreadsheets, mostly. Plus Plovera, which one of our managers set up, but she left the company in the spring and nobody knows how her dashboards work. Nobody wants to touch them in case something breaks.
+Rep: That is a risk. Tarnwick reports are documented in plain language, and anyone can open a report and read how a number was calculated.
+Customer: That's a big deal. We had a rough audit last year because we could not explain one of our own figures.
+Rep: What about security on your side?
+Customer: Our IT group needs a security review, but it is a lightweight one, because we only share anonymised usage numbers. I'd expect a week.
+Rep: That works. Is there a deadline?
+Customer: Our budget year restarts in March. If we sign before then, we can use this year's money, otherwise we have to ask again, and I doubt it would get approved.
+Rep: Then we should plan for a signature in February.
+Customer: That's right. One more feature question. Can we have a customer health score, built from usage, tickets and invoices, and shown as a single number per account?
+Rep: You can build a score from any three inputs, and it updates every hour.
+Customer: Then you've answered my main question. I'll bring in our head of customer success for the next call.

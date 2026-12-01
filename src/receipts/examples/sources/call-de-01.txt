@@ -1,0 +1,14 @@
+Vertrieb: Guten Tag, Frau Weber, danke, dass Sie sich Zeit nehmen. Wie läuft die Berichterstellung bei Ihnen im Moment?
+Kunde: Ehrlich gesagt ziemlich mühsam. Jeden Monat kopieren wir Zahlen aus drei verschiedenen Systemen in eine Tabelle, und am Ende stimmt nie etwas überein.
+Vertrieb: Das hören wir oft. Tarnwick verbindet sich direkt mit Ihren Systemen und aktualisiert die Berichte stündlich.
+Kunde: Das klingt gut. Meine größte Sorge ist allerdings der Preis, denn unser Budget für dieses Jahr ist schon fast aufgebraucht.
+Vertrieb: Verstehe. Sie könnten mit einem kleinen Pilotprojekt für zehn Nutzer starten.
+Kunde: Ein Pilotprojekt wäre für uns ideal. Wichtig ist außerdem die Schnittstelle zu unserem Buchhaltungssystem, denn ohne diese Verbindung können wir das Werkzeug gar nicht einsetzen.
+Vertrieb: Die Schnittstelle zur Buchhaltung ist vorhanden, und wir können sie gemeinsam mit Ihrer IT einrichten.
+Kunde: Gut. Unsere Geschäftsführung möchte außerdem eine Präsentation für die Quartalsrunde, und ich würde die Zahlen gern direkt aus dem Werkzeug exportieren, statt alles neu zu tippen.
+Vertrieb: Den Export als Bild gibt es heute, ein Export für Folien ist für nächstes Quartal geplant.
+Kunde: Das wäre für mich ein echter Gewinn. Wir verwenden bisher Plovera, aber die Bedienung ist so kompliziert, dass nur zwei Kollegen damit arbeiten können.
+Vertrieb: Bei uns kann jeder Mitarbeiter nach einer kurzen Einführung eigene Berichte bauen.
+Kunde: Bevor wir entscheiden, muss unsere Datenschutzbeauftragte alles prüfen. Das dauert bei uns erfahrungsgemäß vier bis sechs Wochen.
+Vertrieb: Wir schicken Ihnen noch heute die Unterlagen für die Prüfung.
+Kunde: Danke, das hilft uns sehr weiter.
