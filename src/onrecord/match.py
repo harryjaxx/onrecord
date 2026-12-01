@@ -10,6 +10,7 @@ import unicodedata
 from collections.abc import Iterator
 from dataclasses import dataclass, replace
 from difflib import SequenceMatcher
+from functools import lru_cache
 from typing import Literal
 
 
@@ -57,13 +58,16 @@ def _is_separator(ch: str) -> bool:
     return ch.isspace() or cat[0] in "PSZ" or cat == "Cc"
 
 
-def normalise(text: str, *, fold_accents: bool = False) -> Normalised:
-    """Casefold, unify compatibility forms, and turn punctuation, symbols and whitespace
-    into single spaces, in any script. Returns the offset map back into ``text``."""
-    out: list[str] = []
-    index: list[int] = []
-    i, n = 0, len(text)
-    while i < n:
+def _space(out: list[str], index: list[int], at: int) -> None:
+    if out and out[-1] != " ":
+        out.append(" ")
+        index.append(at)
+
+
+def _slow(text: str, i: int, stop: int, out: list[str], index: list[int], fold_accents: bool) -> None:
+    """Full Unicode path, one base character plus its combining marks at a time."""
+    n = len(text)
+    while i < stop:
         # A base character plus its combining marks is one unit, so decomposed and
         # precomposed input normalise the same way.
         j = i + 1
@@ -72,31 +76,90 @@ def normalise(text: str, *, fold_accents: bool = False) -> Normalised:
         next_is_digit = j < n and unicodedata.category(text[j]) == "Nd"
         for ch in _fold(text[i:j], fold_accents):
             if ch in _SIGNS and next_is_digit:
-                if out and out[-1] != " ":
-                    out.append(" ")
-                    index.append(i)
+                _space(out, index, i)
                 out.append(_SIGNS[ch])  # glued to its number: "-5" stays "-5"
                 index.append(i)
             elif _is_token_symbol(ch):
-                if out and out[-1] != " ":
-                    out.append(" ")
-                    index.append(i)
+                _space(out, index, i)
                 out.extend([ch, " "])  # its own token: "50%" and "50 %" compare equal
                 index.extend([i, i])
             elif _is_separator(ch):
-                if out and out[-1] != " ":
-                    out.append(" ")
-                    index.append(i)
+                _space(out, index, i)
             elif unicodedata.category(ch) == "Cf":
                 continue  # zero-width joiners, BOMs and the like carry no text
             else:
                 out.append(ch)
                 index.append(i)
         i = j
+
+
+_ASCII_RUN = re.compile(r"[\x00-\x7f]+")
+_ASCII_TOKEN = re.compile(r"[+-](?=[0-9])|[$%]|[A-Za-z0-9]+")
+
+
+def _fast_ascii(text: str, start: int, stop: int, out: list[str], index: list[int]) -> None:
+    """Same result as _slow for plain ASCII, done by the regex engine."""
+    prev = start
+    for m in _ASCII_TOKEN.finditer(text, start, stop):
+        s, e = m.span()
+        if s > prev:
+            _space(out, index, prev)
+        tok = m.group()
+        if tok in ("+", "-"):
+            _space(out, index, s)
+            out.append(tok)
+            index.append(s)
+        elif tok in ("$", "%"):
+            _space(out, index, s)
+            out.extend([tok, " "])
+            index.extend([s, s])
+        else:
+            out.extend(tok.lower())
+            index.extend(range(s, e))
+        prev = e
+    if prev < stop:
+        _space(out, index, prev)
+
+
+def _finish(out: list[str], index: list[int]) -> Normalised:
     while out and out[-1] == " ":
         out.pop()
         index.pop()
     return Normalised("".join(out), tuple(index))
+
+
+def _normalise_reference(text: str, fold_accents: bool = False) -> Normalised:
+    """The plain per-character implementation; the tests hold the fast path to it."""
+    out: list[str] = []
+    index: list[int] = []
+    _slow(text, 0, len(text), out, index, fold_accents)
+    return _finish(out, index)
+
+
+@lru_cache(maxsize=8)  # a batch checks many quotes against the same few sources
+def normalise(text: str, *, fold_accents: bool = False) -> Normalised:
+    """Casefold, unify compatibility forms, and turn punctuation, symbols and whitespace
+    into single spaces, in any script. Returns the offset map back into ``text``."""
+    out: list[str] = []
+    index: list[int] = []
+    pos, n = 0, len(text)
+    for m in _ASCII_RUN.finditer(text):
+        s, e = m.span()
+        # Leave the run's last character to the Unicode path when what follows changes it:
+        # a combining mark (e + U+0301) or a non-ASCII digit after a sign.
+        if e < n:
+            nxt = unicodedata.category(text[e])
+            if nxt.startswith("M") or (text[e - 1] in "+-" and nxt == "Nd"):
+                e -= 1
+        if s > pos:
+            _slow(text, pos, s, out, index, fold_accents)
+            pos = s
+        if e > pos:
+            _fast_ascii(text, pos, e, out, index)
+            pos = e
+    if pos < n:
+        _slow(text, pos, n, out, index, fold_accents)
+    return _finish(out, index)
 
 
 _BRACKETS = re.compile(r"\[[^\]]*\]")

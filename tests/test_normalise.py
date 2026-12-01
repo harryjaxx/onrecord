@@ -49,3 +49,33 @@ def test_index_length_always_matches(s):
 
 def test_punctuation_only_is_empty():
     assert normalise("!!! … 🙂").text == ""
+
+
+MIXED = st.text(alphabet=st.sampled_from(
+    list("abcXYZ019 ,.-+$%_\t\n'\"") + ["é", "́", "’", "£", "−", "٥", "価", "ß", "ﬁ", "‍", "🙂"]
+))
+
+
+@given(MIXED)
+def test_fast_path_matches_reference_on_mixed_text(s):
+    from onrecord.match import _normalise_reference
+
+    fast, ref = normalise(s), _normalise_reference(s)
+    assert fast.text == ref.text
+    assert fast.index == ref.index
+
+
+@given(st.text())
+def test_fast_path_matches_reference_on_any_text(s):
+    from onrecord.match import _normalise_reference
+
+    assert normalise(s) == _normalise_reference(s)
+
+
+def test_large_ascii_source_is_fast():
+    import time
+
+    big = "the team talked about onboarding and dashboards, $5 and 50% off. " * 30000
+    start = time.perf_counter()
+    normalise(big + "unique tail one")
+    assert time.perf_counter() - start < 2
