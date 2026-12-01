@@ -35,3 +35,22 @@ def test_verify_leaves_verified_alone():
 def test_passage_is_original_text():
     passage, _ = closest_passage("we were quoted nearly double by the other lot", SRC)
     assert passage in SRC
+
+
+def test_closest_is_fast_on_a_huge_source():
+    import time
+
+    filler = "the team talked about onboarding and dashboards and invoices for a while. " * 14000
+    src = filler + "we were quoted almost double by the other lot. " + filler
+    start = time.perf_counter()
+    passage, _ratio = closest_passage("we were quoted nearly double by the other lot", src)
+    assert time.perf_counter() - start < 3
+    assert passage is not None and "almost double" in passage
+
+
+def test_closest_is_fast_for_a_huge_quote():
+    import time
+
+    start = time.perf_counter()
+    closest_passage("price matters a lot to us " * 400, SRC)
+    assert time.perf_counter() - start < 3

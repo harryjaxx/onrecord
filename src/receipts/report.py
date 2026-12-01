@@ -20,12 +20,11 @@ def headline(summary: RunSummary) -> list[str]:
 
 
 def _timestamp(item: CheckedInsight, sources: dict[str, Source]) -> str | None:
-    if item.insight.timestamp:
-        return item.insight.timestamp
+    """The transcript's own cue time wins; the agent's timestamp is only a fallback."""
     source = sources.get(item.insight.source_id)
-    if source is None or not item.result.spans:
-        return None
-    return timestamp_at(source, item.result.spans[0][0])
+    if source is not None and source.cues and item.result.spans:
+        return timestamp_at(source, item.result.spans[0][0])
+    return item.insight.timestamp
 
 
 def _pick_quotes(items: list[CheckedInsight]) -> list[CheckedInsight]:

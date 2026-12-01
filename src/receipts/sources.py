@@ -50,7 +50,7 @@ def _subtitles(path: Path, raw: str) -> Source:
     pieces: list[str] = []
     cues: list[tuple[int, str]] = []
     offset = 0
-    for block in re.split(r"\n\s*\n", raw.replace("\r\n", "\n").strip()):
+    for block in re.split(r"\n\s*\n", raw.replace("\r\n", "\n").replace("\r", "\n").strip()):
         lines = block.split("\n")
         timing = next((i for i, line in enumerate(lines) if _TIMING.match(line)), None)
         if timing is None:

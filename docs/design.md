@@ -23,14 +23,14 @@ Before comparing, the quote and the source are both normalised:
 3. A character and its combining accents are treated as one unit, so decomposed and precomposed accents compare equal.
 4. Letters and digits of every script are kept. **Accents are kept by default** (`für` ≠ `fur`); `--fold-accents` relaxes this for transcription tools that drop them.
 
-Normalisation keeps an index back to the original text, so verified quotes report exact character offsets and timestamps in the source.
+Normalisation keeps an index back to the original text, so verified quotes report exact character offsets (including any trailing accent marks) and timestamps in the source. When a transcript has its own cue times, those win over any timestamp the agent supplies.
 
 ## The honest liberties
 
 Extractors legitimately shorten and clarify quotes. Two edits are allowed:
 
 - **Elision.** `…`, `...` or a spaced em dash ` — ` between pieces. Each piece is checked separately.
-- **Brackets.** `[like this]` marks a correction or clarification and is ignored. A quote that is *only* brackets is rejected.
+- **Brackets.** `[like this]` marks a correction or clarification and is ignored. A quote that is *only* brackets is rejected, and so is any bracket longer than 5 words (`max_bracket_words`), so brackets cannot smuggle in a sentence the customer never said.
 
 Everything else must match. A quote copied exactly as written, including any `...`, dashes or `[inaudible]` tags that are really in the source, is first tried as one contiguous piece; that is stricter than the split check, so it can only rescue genuine quotes.
 
@@ -65,7 +65,7 @@ receipts is a guard against **careless or overconfident extraction**, not agains
 
 - It does not prove meaning. A quote that uses `…` to skip a "not" can pass if the remaining pieces are long enough and close together. Read quotes that use elisions with that in mind.
 - The `insight` summary is the agent's own words and is not checked; only `quote` is.
-- Brackets are trusted. A long bracketed "clarification" can change the sense of a quote while being ignored by the check.
+- Brackets are trusted up to 5 words. A short bracketed "clarification" can still change the sense of a quote while being ignored by the check.
 - It checks a quote against the source the extract names. A real quote attributed to the wrong customer is rejected (correctly), but a quote that exists in two sources can only confirm the one it names.
 
 ## Interfaces

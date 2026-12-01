@@ -75,3 +75,9 @@ def test_no_quotes_returns_2(project, tmp_path):
 def test_uppercase_json_suffix_loaded(project):
     (project / "extracts" / "call-1.json").rename(project / "extracts" / "call-1.JSON")
     assert main(["check", str(project / "sources"), str(project / "extracts"), "--max-rejection-rate", "1"]) == 0
+
+
+def test_empty_source_warns(project, capsys):
+    (project / "sources" / "blank.txt").write_text("   ", encoding="utf-8")
+    main(["check", str(project / "sources"), str(project / "extracts")])
+    assert "blank" in capsys.readouterr().err

@@ -97,6 +97,7 @@ verify("we were quoted almost triple by the other lot",
 | Maximum gap between `…`-joined pieces | 400 characters | `--max-gap` |
 | Accents must match (`für` ≠ `fur`) | on | `--fold-accents` to relax |
 | Currency, percent and +/− signs must match (`£50` ≠ `$50`) | on | |
+| Longest `[bracketed]` correction | 5 words | |
 | Closest passage shown when similarity is at least | 0.6 | |
 
 Inputs: `.txt`, `.md`, `.vtt` and `.srt` transcripts, and `.csv` review exports (one row per review, `id` and `text` columns; Excel's Windows-1252 exports are read correctly).
@@ -113,6 +114,7 @@ receipts demo
 ## Limits
 
 - "Verified" means the words appear verbatim and in order in the source. It does not prove the meaning survived the edit: a quote that skips a "not" with `…` can still pass. The summary in `insight` is the agent's own words and is not checked.
+- `[Bracketed]` corrections are trusted and not checked, so they are capped at 5 words. A short bracket can still change the sense of a quote.
 - Quotes too short to prove anything ("yes, definitely") are reported as too short, not as verified.
 - Text only. Transcribe audio first, for example with Whisper.
 

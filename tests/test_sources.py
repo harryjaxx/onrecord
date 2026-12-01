@@ -96,3 +96,8 @@ def test_single_file_must_be_supported_type(tmp_path):
     f.write_text("API_TOKEN=abc", encoding="utf-8")
     with pytest.raises(SourceError, match="unsupported"):
         load_sources(f)
+
+
+def test_vtt_with_cr_only_line_endings(tmp_path):
+    (tmp_path / "c.vtt").write_bytes(VTT.replace("\n", "\r").encode())
+    assert load_sources(tmp_path)["c"].text == "we were quoted almost double by the other lot"

@@ -65,6 +65,9 @@ def _run(args: argparse.Namespace):
     )
     categories = load_categories(args.categories)
     sources = load_sources(args.sources, csv_id_col=args.csv_id_col, csv_text_col=args.csv_text_col)
+    for source in sources.values():
+        if not source.text.strip():
+            print(f"receipts: warning: source '{source.id}' has no text", file=sys.stderr)
     insights = load_extracts(args.extracts, categories)
     if not insights:
         raise SchemaError(f"no quotes found in {args.extracts}: nothing was checked")

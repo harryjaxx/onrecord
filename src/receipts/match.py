@@ -22,6 +22,7 @@ class MatchConfig:
     max_gap: int = 400
     fold_accents: bool = False
     near_miss_threshold: float = 0.6
+    max_bracket_words: int = 5
 
 
 @dataclass(frozen=True)
@@ -140,6 +141,14 @@ def span_too_short(span: str, cfg: MatchConfig) -> bool:
 Status = Literal["verified", "rejected", "too_short"]
 
 
+def _end(source: str, norm: Normalised, e: int) -> int:
+    """Source offset just past normalised char e-1, including any trailing combining marks."""
+    end = norm.index[e - 1] + 1
+    while end < len(source) and unicodedata.category(source[end]).startswith("M"):
+        end += 1
+    return end
+
+
 @dataclass(frozen=True)
 class QuoteResult:
     """Outcome for one quote. ``spans`` are (start, end) offsets into the source text."""
@@ -209,10 +218,17 @@ def check_quote(quote: str, source: str, cfg: MatchConfig = MatchConfig()) -> Qu
         start = next(_occurrences(src.text, whole, not is_unspaced(quote), 0), None)
         if start is not None:
             end = start + len(whole)
-            return QuoteResult("verified", spans=((src.index[start], src.index[end - 1] + 1),))
+            return QuoteResult("verified", spans=((src.index[start], _end(source, src, end)),))
     spans = split_spans(quote)
     if not spans:
         return QuoteResult("rejected", reason="only bracketed text")
+    for bracket in _BRACKETS.findall(quote):
+        inner = normalise(bracket).text
+        size = len(inner.replace(" ", "")) // 2 if is_unspaced(bracket) else len(inner.split())
+        if size > cfg.max_bracket_words:
+            return QuoteResult(
+                "rejected", reason=f"bracketed text over {cfg.max_bracket_words} words: {bracket}"
+            )
     short = [s for s in spans if span_too_short(s, cfg)]
     needles = [
         (normalise(s, fold_accents=cfg.fold_accents).text, not is_unspaced(s))
@@ -227,8 +243,38 @@ def check_quote(quote: str, source: str, cfg: MatchConfig = MatchConfig()) -> Qu
         found = match
     if short:
         return QuoteResult("too_short", reason=f"span too short: {short[0]}")
-    offsets = tuple((src.index[s], src.index[e - 1] + 1) for s, e in found)
+    offsets = tuple((src.index[s], _end(source, src, e)) for s, e in found)
     return QuoteResult("verified", spans=offsets)
+
+
+_MAX_NEAR_MISS_CHARS = 400
+_SCAN_ALL_BELOW = 20_000
+
+
+def _candidate_starts(q: str, hay: str, step: int, min_size: int) -> range | list[int]:
+    """Window starts worth scoring. Small sources: every step. Large ones: only around the
+    quote's three rarest words (or character trigrams in unspaced scripts)."""
+    if len(hay) <= _SCAN_ALL_BELOW:
+        return range(0, max(1, len(hay) - min_size + 1), step)
+    if is_unspaced(q):
+        tokens = [(q[i : i + 3], i) for i in range(0, max(1, len(q) - 2), 3)]
+    else:
+        tokens, pos = [], 0
+        for word in q.split(" "):
+            if len(word) >= 4:
+                tokens.append((word, pos))
+            pos += len(word) + 1
+    counted = sorted(
+        ((hay.count(tok), tok, offset) for tok, offset in tokens if tok and tok in hay),
+        key=lambda t: t[0],
+    )
+    starts: set[int] = set()
+    for _, tok, offset in counted[:3]:
+        found = hay.find(tok)
+        while found != -1 and len(starts) < 3000:
+            starts.add(max(0, found - offset))
+            found = hay.find(tok, found + 1)
+    return sorted(starts)
 
 
 def closest_passage(
@@ -238,6 +284,7 @@ def closest_passage(
     or None when nothing reaches ``cfg.near_miss_threshold``. Character-level, so it
     works for every script."""
     q = normalise(" ".join(split_spans(quote)) or quote, fold_accents=cfg.fold_accents).text
+    q = q[:_MAX_NEAR_MISS_CHARS]
     src = normalise(source, fold_accents=cfg.fold_accents)
     hay = src.text
     if not q or not hay:
@@ -255,7 +302,10 @@ def closest_passage(
                     best = (ratio, start, size)
         return best
 
-    best = best_in(range(0, max(1, len(hay) - min(size_options) + 1), step), (0.0, 0, len(q)))
+    starts = _candidate_starts(q, hay, step, min(size_options))
+    if not starts:
+        return None, 0.0
+    best = best_in(starts, (0.0, 0, len(q)))
     _, s0, _ = best
     best = best_in(range(max(0, s0 - step), min(len(hay), s0 + step + 1)), best)
     ratio, start, size = best
@@ -267,7 +317,7 @@ def closest_passage(
             start -= 1
         while end < len(hay) and hay[end] != " ":
             end += 1
-    return source[src.index[start] : src.index[end - 1] + 1], ratio
+    return source[src.index[start] : _end(source, src, end)], ratio
 
 
 def verify(quote: str, source: str, cfg: MatchConfig = MatchConfig()) -> QuoteResult:

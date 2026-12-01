@@ -76,3 +76,12 @@ def test_only_verified_quotes_in_category_sections():
 
 def test_json_serialisable():
     json.dumps(_report())
+
+
+def test_transcript_cue_time_beats_model_timestamp():
+    insights = [Insight("c", "pain_point", "sync", "the calendar sync keeps failing", theme="sync",
+                        timestamp="09:59:59")]
+    checked, summary = check_extracts(SOURCES, insights)
+    report = build_report(checked, summary, load_categories(), SOURCES)
+    q = next(c for c in report["categories"] if c["key"] == "pain_point")["groups"][0]["quotes"][0]
+    assert q["timestamp"] == "00:00:09"

@@ -161,3 +161,21 @@ def test_sign_before_digit_must_match():
 
 def test_hyphen_between_words_still_ignored():
     assert check_quote("self-serve onboarding is really slow", "self serve onboarding is really slow").status == "verified"
+
+
+def test_long_bracket_padding_rejected():
+    quote = "[The onboarding was a nightmare and we nearly cancelled] we were quoted almost double"
+    r = check_quote(quote, SRC)
+    assert r.status == "rejected"
+    assert "bracket" in r.reason
+
+
+def test_short_bracket_still_allowed():
+    assert check_quote("we were quoted [by them] almost double by the other lot", SRC).status == "verified"
+
+
+def test_span_offsets_keep_trailing_combining_marks():
+    src = "we all love the café"
+    r = check_quote("we all love the café", src)
+    assert r.status == "verified"
+    assert src[r.spans[0][0] : r.spans[0][1]] == src
