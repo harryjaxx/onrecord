@@ -5,6 +5,7 @@ Standard library only. Everything here is deterministic: no model judges another
 
 from __future__ import annotations
 
+import re
 import unicodedata
 from dataclasses import dataclass
 
@@ -70,3 +71,42 @@ def normalise(text: str, *, fold_accents: bool = False) -> Normalised:
         out.pop()
         index.pop()
     return Normalised("".join(out), tuple(index))
+
+
+_BRACKETS = re.compile(r"\[[^\]]*\]")
+_ELISION = re.compile(r"\.{2,}|…| — ")
+_UNSPACED_PREFIXES = (
+    "CJK UNIFIED IDEOGRAPH",
+    "CJK COMPATIBILITY IDEOGRAPH",
+    "HIRAGANA",
+    "KATAKANA",
+    "HALFWIDTH KATAKANA",
+    "THAI",
+    "LAO",
+    "KHMER",
+    "MYANMAR",
+)
+
+
+def split_spans(quote: str) -> list[str]:
+    """Drop [bracketed] corrections and split on elisions (..., …, spaced em dash)."""
+    without_brackets = _BRACKETS.sub("", quote)
+    return [s.strip() for s in _ELISION.split(without_brackets) if s.strip()]
+
+
+def is_unspaced(span: str) -> bool:
+    """True when most of the span's letters come from scripts written without spaces."""
+    letters = [c for c in span if unicodedata.category(c).startswith("L")]
+    if not letters:
+        return False
+    unspaced = sum(1 for c in letters if unicodedata.name(c, "").startswith(_UNSPACED_PREFIXES))
+    return unspaced * 2 > len(letters)
+
+
+def span_too_short(span: str, cfg: MatchConfig) -> bool:
+    """Too short to prove anything: fewer than min_words words, or fewer than
+    min_chars_unspaced characters for scripts written without spaces."""
+    text = normalise(span).text
+    if is_unspaced(span):
+        return len(text.replace(" ", "")) < cfg.min_chars_unspaced
+    return len(text.split()) < cfg.min_words
