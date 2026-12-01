@@ -23,6 +23,12 @@ classifiers = [
 mcp = ["mcp>=2.0,<3"]
 dev = ["pytest>=8", "hypothesis>=6.100", "coverage>=7.5", "ruff>=0.6"]
 
+[dependency-groups]
+mcp = ["mcp>=2.0,<3"]
+
+[tool.uv]
+default-groups = ["mcp"]
+
 [project.scripts]
 onrecord = "onrecord.cli:main"
 onrecord-mcp = "onrecord.mcp_server:main"

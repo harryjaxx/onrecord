@@ -42,3 +42,12 @@ def test_readme_carries_the_pypi_ownership_marker():
 def test_glama_claim_file():
     glama = json.loads((ROOT / "glama.json").read_text("utf-8"))
     assert glama["maintainers"] == ["harryjaxx"]
+
+
+def test_plain_uv_sync_can_run_the_mcp_server():
+    """Glama (and anyone cloning) runs `uv sync` then `uv run onrecord-mcp`: that path must
+    install the MCP SDK and use a Python the SDK ships wheels for."""
+    pyproject = (ROOT / "pyproject.toml").read_text("utf-8")
+    assert re.search(r'^\[dependency-groups\]\nmcp = \["mcp>=2\.0,<3"\]', pyproject, re.MULTILINE)
+    assert re.search(r'^\[tool\.uv\]\ndefault-groups = \["mcp"\]', pyproject, re.MULTILINE)
+    assert (ROOT / ".python-version").read_text().strip() == "3.12"
