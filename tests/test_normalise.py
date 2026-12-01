@@ -79,3 +79,10 @@ def test_large_ascii_source_is_fast():
     start = time.perf_counter()
     normalise(big + "unique tail one")
     assert time.perf_counter() - start < 2
+
+
+def test_sign_before_accented_digit_matches_reference():
+    from onrecord.match import _normalise_reference
+
+    for s in ("-0́", "price +5́ points", "a-1́"):
+        assert normalise(s) == _normalise_reference(s), s

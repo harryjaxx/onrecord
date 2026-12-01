@@ -151,6 +151,9 @@ def normalise(text: str, *, fold_accents: bool = False) -> Normalised:
             nxt = unicodedata.category(text[e])
             if nxt.startswith("M") or (text[e - 1] in "+-" and nxt == "Nd"):
                 e -= 1
+        # A sign right before a digit we just left to the Unicode path goes with it.
+        if s < e < n and text[e - 1] in "+-" and unicodedata.category(text[e]) == "Nd":
+            e -= 1
         if s > pos:
             _slow(text, pos, s, out, index, fold_accents)
             pos = s
