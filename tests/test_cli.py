@@ -94,3 +94,12 @@ def test_piping_into_head_is_quiet():
     )
     assert out.stdout.startswith("VOICE OF CUSTOMER")
     assert "BrokenPipeError" not in out.stderr
+
+
+def test_mcp_subcommand_runs_the_server(monkeypatch):
+    import onrecord.mcp_server as server
+
+    seen = []
+    monkeypatch.setattr(server, "main", lambda argv=None: seen.append(argv))
+    assert main(["mcp", "--http", "--port", "9000"]) == 0
+    assert seen == [["--http", "--port", "9000"]]
