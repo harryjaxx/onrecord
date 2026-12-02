@@ -1,6 +1,6 @@
 {
   "name": "onrecord",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Voice-of-customer insights from calls, reviews and interviews, with every quote checked word for word against its source.",
   "author": { "name": "Harry Otuechere" },
   "license": "MIT",

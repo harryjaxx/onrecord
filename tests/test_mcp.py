@@ -66,3 +66,63 @@ def test_remote_server_cannot_read_paths():
 def test_local_server_still_accepts_paths():
     tools = {t.name: t for t in asyncio.run(build_server().list_tools())}
     assert "sources_dir" in json.dumps(tools["check_quotes"].input_schema)
+
+
+# --- tool definitions: what agents (and Glama's TDQS) read before calling a tool ----------
+
+READ_ONLY = {"read_only_hint": True, "destructive_hint": False, "idempotent_hint": True,
+             "open_world_hint": False}
+
+
+def _tools(allow_paths=True):
+    return {t.name: t for t in asyncio.run(build_server(allow_paths=allow_paths).list_tools())}
+
+
+def test_every_parameter_is_described_in_both_modes():
+    for allow_paths in (True, False):
+        for tool in _tools(allow_paths).values():
+            for name, prop in tool.input_schema.get("properties", {}).items():
+                assert len(prop.get("description", "")) >= 20, (tool.name, name)
+
+
+def test_the_flags_say_what_they_change():
+    props = _tools()["check_quotes"].input_schema["properties"]
+    assert "too_short" in props["strict"]["description"]
+    assert "é" in props["fold_accents"]["description"]
+
+
+def test_tools_are_marked_read_only_with_titles():
+    for tool in _tools().values():
+        assert tool.title
+        assert tool.annotations is not None
+        assert {k: getattr(tool.annotations, k) for k in READ_ONLY} == READ_ONLY
+
+
+def test_every_tool_has_an_output_schema():
+    for tool in _tools().values():
+        assert tool.output_schema, tool.name
+
+
+def test_descriptions_lead_with_a_verb_and_say_when_to_use_them():
+    tools = _tools()
+    assert tools["check_quotes"].description.startswith("Verify")
+    assert tools["build_report"].description.startswith("Build")
+    assert tools["list_categories"].description.startswith("List")
+    assert "build_report" in tools["check_quotes"].description
+    assert "check_quotes" in tools["build_report"].description
+    assert "before" in tools["list_categories"].description
+    for tool in tools.values():
+        assert "writes nothing" in tool.description, tool.name
+    assert "Same inputs as" not in tools["build_report"].description
+
+
+def test_structured_results_still_match_the_schema():
+    out = check_quotes(EXTRACTS, sources=SOURCES)
+    assert set(out) == {"summary", "exit_code", "results"}
+    assert set(out["summary"]) == {"sources", "quotes", "verified", "rejected", "too_short",
+                                   "rejection_rate"}
+
+
+def test_descriptions_are_clean_paragraphs():
+    for tool in _tools().values():
+        assert "  " not in tool.description and not tool.description.startswith((" ", "\n"))
