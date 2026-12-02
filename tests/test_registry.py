@@ -51,3 +51,15 @@ def test_plain_uv_sync_can_run_the_mcp_server():
     assert re.search(r'^\[dependency-groups\]\nmcp = \["mcp>=2\.0,<3"\]', pyproject, re.MULTILINE)
     assert re.search(r'^\[tool\.uv\]\ndefault-groups = \["mcp"\]', pyproject, re.MULTILINE)
     assert (ROOT / ".python-version").read_text().strip() == "3.12"
+
+
+def test_release_workflow_creates_a_github_release():
+    """Glama's Auto-Release (and the repo's Releases panel) react to GitHub Releases, not tags."""
+    import yaml
+
+    workflow = yaml.safe_load((ROOT / ".github" / "workflows" / "release.yml").read_text("utf-8"))
+    job = workflow["jobs"]["github-release"]
+    assert job["needs"] == "publish"  # only after PyPI has the version
+    assert job["permissions"] == {"contents": "write"}
+    commands = " ".join(step.get("run", "") for step in job["steps"])
+    assert "gh release create" in commands and "--verify-tag" in commands
