@@ -76,7 +76,7 @@ codex mcp add onrecord -- onrecord-mcp                        # Codex
 
 Without installing anything first, `uvx --with "mcp~=2.0" onrecord mcp` runs the same server. It is also listed in the [MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.harryjaxx/onrecord`.
 
-The server exposes three tools: `check_quotes`, `build_report` and `list_categories`. For apps that only connect to remote servers, such as ChatGPT, run `onrecord-mcp --http` (it serves `http://127.0.0.1:8000/mcp`), put it behind HTTPS, and add that URL as a connector. In HTTP mode the tools take text only and never read the server's disk. There is no hosted instance: you run the server, so your transcripts stay with you.
+The server exposes `check_quotes`, `build_report` and `list_categories`, plus `list_sources` for a local folder of sources. For apps that only connect to remote servers, such as ChatGPT, run `onrecord-mcp --http` (it serves `http://127.0.0.1:8000/mcp`), put it behind HTTPS, and add that URL as a connector. In HTTP mode the tools take text only and never read the server's disk. There is no hosted instance: you run the server, so your transcripts stay with you.
 
 ### Python
 

@@ -8,12 +8,12 @@
     "url": "https://github.com/harryjaxx/onrecord",
     "source": "github"
   },
-  "version": "0.1.2",
+  "version": "0.1.3",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "onrecord",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "runtimeHint": "uvx",
       "runtimeArguments": [
         {
