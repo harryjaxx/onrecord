@@ -9,7 +9,7 @@ You extract insights. The `onrecord` tool checks your quotes. **A quote it rejec
 
 ## 0. Make sure the tool is available
 
-Run `onrecord --version`. If it is missing, run `pip install onrecord`. If you have no shell but have the `onrecord` MCP tools (`check_quotes`, `build_report`, `list_categories`), use those instead of the commands below.
+Run `onrecord --version`. If it is missing, run `pip install onrecord`. If you have no shell but have the `onrecord` MCP tools (`list_sources`, `check_quotes`, `build_report`, `list_categories`), use those instead of the commands below.
 
 ## 1. List the sources
 

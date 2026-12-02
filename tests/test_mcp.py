@@ -5,7 +5,13 @@ from pathlib import Path
 
 import pytest
 
-from onrecord.mcp_server import build_report_tool, build_server, check_quotes, list_categories
+from onrecord.mcp_server import (
+    build_report_tool,
+    build_server,
+    check_quotes,
+    list_categories,
+    list_sources,
+)
 
 SOURCES = {"call-1": "we were quoted almost double by the other lot, so price is way too expensive"}
 EXTRACTS = [{"source_id": "call-1", "insights": [
@@ -52,9 +58,11 @@ def test_list_categories():
     assert next(c["key"] for c in list_categories()) == "objection"
 
 
-def test_server_registers_three_tools():
-    tools = asyncio.run(build_server().list_tools())
-    assert {t.name for t in tools} == {"check_quotes", "build_report", "list_categories"}
+def test_server_registers_four_tools_locally_and_three_over_http():
+    local = {t.name for t in asyncio.run(build_server().list_tools())}
+    assert local == {"check_quotes", "build_report", "list_categories", "list_sources"}
+    remote = {t.name for t in asyncio.run(build_server(allow_paths=False).list_tools())}
+    assert remote == {"check_quotes", "build_report", "list_categories"}
 
 
 def test_remote_server_cannot_read_paths():
@@ -126,3 +134,18 @@ def test_structured_results_still_match_the_schema():
 def test_descriptions_are_clean_paragraphs():
     for tool in _tools().values():
         assert "  " not in tool.description and not tool.description.startswith((" ", "\n"))
+
+
+def test_list_sources_lists_a_local_folder():
+    sources = list_sources(str(EXAMPLES / "sources"))
+    ids = [s["source_id"] for s in sources]
+    assert ids == sorted(ids) and "call-01" in ids
+    assert all(s["words"] > 0 and s["file"] for s in sources)
+    assert "@" not in json.dumps(sources)
+
+
+def test_list_sources_definition():
+    tool = _tools()["list_sources"]
+    assert tool.description.startswith("List")
+    assert "check_quotes" in tool.description and "writes nothing" in tool.description
+    assert tool.output_schema

@@ -50,6 +50,10 @@ SourcesDir = Annotated[str | None, Field(description=(
     "A local folder of .txt, .md, .vtt, .srt or .csv source files, each named by its "
     "source_id. Pass this or sources, not both. The folder is only read."
 ))]
+SourcesDirRequired = Annotated[str, Field(description=(
+    "A local folder of .txt, .md, .vtt, .srt or .csv source files; each file (or CSV row) is "
+    "one source. The folder is only read."
+))]
 Strict = Annotated[bool, Field(description=(
     "Also fail (exit_code 1) when a quote is too_short to verify (under four words), not only "
     "when one is rejected. Default false."
@@ -92,6 +96,12 @@ class CheckResult(TypedDict):
 class ReportResult(TypedDict):
     markdown: str
     json: dict[str, Any]
+
+
+class SourceInfo(TypedDict):
+    source_id: str
+    file: str
+    words: int
 
 
 class CategoryInfo(TypedDict):
@@ -177,6 +187,20 @@ def list_categories() -> list[CategoryInfo]:
     return [asdict(c) for c in load_categories()]
 
 
+def list_sources(sources_dir: SourcesDirRequired) -> list[SourceInfo]:
+    """List the sources in a local folder: each one's source_id, file and length in words.
+
+    Call it first when the user points at a folder of transcripts, reviews or interview
+    notes, so every extract uses a real source_id; then pass the same folder to check_quotes
+    or build_report as sources_dir. Reads the folder only and writes nothing; returns IDs
+    and word counts, never the text."""
+    loaded = load_sources(Path(sources_dir))
+    return [
+        {"source_id": sid, "file": Path(src.path).name, "words": len(src.text.split())}
+        for sid, src in sorted(loaded.items())
+    ]
+
+
 def check_quotes_remote(
     extracts: Extracts,
     sources: SourcesRequired,
@@ -233,6 +257,8 @@ def build_server(allow_paths: bool = True):
          "Build the voice-of-customer report"),
         (list_categories, "list_categories", "List insight categories"),
     ]
+    if allow_paths:
+        tools.append((list_sources, "list_sources", "List the sources in a folder"))
     for fn, name, title in tools:
         server.add_tool(fn, name=name, title=title, description=_describe(fn),
                         annotations=read_only)
