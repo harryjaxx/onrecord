@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import argparse
+import inspect
 import json
 import unicodedata
 from dataclasses import asdict
 from pathlib import Path
+from typing import Annotated, Any
 
 from .check import check_extracts, exit_code
 from .match import MatchConfig
@@ -14,7 +16,88 @@ from .report import build_report, render_markdown
 from .schema import load_categories, parse_extract
 from .sources import Source, load_sources
 
+try:
+    from pydantic import Field
+except ImportError:  # pragma: no cover - without the MCP extra, main() says how to install it
+
+    def Field(**_kwargs: Any) -> None:
+        return None
+
+
+try:  # pydantic needs typing_extensions' TypedDict before Python 3.12
+    from typing_extensions import TypedDict
+except ImportError:  # pragma: no cover
+    from typing import TypedDict
+
 MAX_INLINE_BYTES = 2 * 1024 * 1024
+READ_ONLY = {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True,
+             "openWorldHint": False}
+
+Extracts = Annotated[list[dict], Field(description=(
+    'Extract objects, one per source: {"source_id": str, "insights": [{"category": str, '
+    '"insight": str, "quote": str, "theme"?: str, "timestamp"?: str}]}. "quote" must be copied '
+    "verbatim from that source; categories come from list_categories."
+))]
+Sources = Annotated[dict[str, str] | None, Field(description=(
+    "The full source texts (transcripts, reviews, interview notes) keyed by source_id. Pass "
+    "this or sources_dir, not both. Up to 2 MB in total."
+))]
+SourcesRequired = Annotated[dict[str, str], Field(description=(
+    "The full source texts (transcripts, reviews, interview notes) keyed by source_id, up to "
+    "2 MB in total."
+))]
+SourcesDir = Annotated[str | None, Field(description=(
+    "A local folder of .txt, .md, .vtt, .srt or .csv source files, each named by its "
+    "source_id. Pass this or sources, not both. The folder is only read."
+))]
+Strict = Annotated[bool, Field(description=(
+    "Also fail (exit_code 1) when a quote is too_short to verify (under four words), not only "
+    "when one is rejected. Default false."
+))]
+FoldAccents = Annotated[bool, Field(description=(
+    "Treat accented and plain letters as the same (é matches e) when matching, for sources "
+    "with inconsistent accents. Default false: accents must match."
+))]
+
+
+class Summary(TypedDict):
+    sources: int
+    quotes: int
+    verified: int
+    rejected: int
+    too_short: int
+    rejection_rate: float
+
+
+class QuoteVerdict(TypedDict):
+    source_id: str
+    category: str
+    insight: str
+    quote: str
+    theme: str | None
+    timestamp: str | None
+    status: str
+    spans: list[list[int]]
+    reason: str | None
+    closest: str | None
+    similarity: float | None
+
+
+class CheckResult(TypedDict):
+    summary: Summary
+    exit_code: int
+    results: list[QuoteVerdict]
+
+
+class ReportResult(TypedDict):
+    markdown: str
+    json: dict[str, Any]
+
+
+class CategoryInfo(TypedDict):
+    key: str
+    label: str
+    description: str
 
 
 def _prepare(
@@ -46,19 +129,19 @@ def _prepare(
 
 
 def check_quotes(
-    extracts: list[dict],
-    sources: dict[str, str] | None = None,
-    sources_dir: str | None = None,
-    strict: bool = False,
-    fold_accents: bool = False,
-) -> dict:
-    """Verify every quote in the extracts against its own source, word for word.
+    extracts: Extracts,
+    sources: Sources = None,
+    sources_dir: SourcesDir = None,
+    strict: Strict = False,
+    fold_accents: FoldAccents = False,
+) -> CheckResult:
+    """Verify every quote in the extracts, word for word, against its own source.
 
-    extracts: extract objects, each {"source_id": str, "insights": [{"category", "insight",
-    "quote", "theme"?, "timestamp"?}]}. sources: {source_id: full text} for remote use, or
-    sources_dir: a local folder of .txt/.md/.vtt/.srt/.csv files. Returns per-quote status
-    (verified / rejected / too_short), the closest real passage for rejected quotes, a summary,
-    and exit_code (0 = pass, 1 = some quote was rejected)."""
+    Call it after extracting insights and before showing any quote: a quote it rejects was
+    not found in its source and must not be presented. Reads the sources only and writes
+    nothing. Returns a verdict per quote (verified, rejected or too_short) with the closest
+    real passage for each rejected one, totals, and exit_code (0 all verified, 1 any
+    rejected). For the written-up findings, call build_report next."""
     checked, summary, _, _ = _prepare(extracts, sources, sources_dir, fold_accents)
     return {
         "summary": asdict(summary),
@@ -68,44 +151,65 @@ def check_quotes(
 
 
 def build_report_tool(
-    extracts: list[dict],
-    sources: dict[str, str] | None = None,
-    sources_dir: str | None = None,
-    fold_accents: bool = False,
-) -> dict:
-    """Build the voice-of-customer report from verified quotes only. Same inputs as
-    check_quotes. Returns {"markdown": str, "json": dict}."""
+    extracts: Extracts,
+    sources: Sources = None,
+    sources_dir: SourcesDir = None,
+    fold_accents: FoldAccents = False,
+) -> ReportResult:
+    """Build the voice-of-customer report from verified quotes only.
+
+    Use it when the user wants the findings written up: insights are grouped by category
+    and theme, and any quote check_quotes would reject is left out and listed separately.
+    Call check_quotes instead when you only need the verdicts. Reads the sources only and
+    writes nothing. Returns {"markdown": the report as Markdown, "json": the same report as
+    data}."""
     checked, summary, categories, loaded = _prepare(extracts, sources, sources_dir, fold_accents)
     report = build_report(checked, summary, categories, loaded)
     return {"markdown": render_markdown(report), "json": report}
 
 
-def list_categories() -> list[dict]:
-    """The insight categories extracts may use, with what each one means."""
+def list_categories() -> list[CategoryInfo]:
+    """List the insight categories an extract may use, each with what it means.
+
+    Call it before extracting insights, so every quote is filed under a valid category
+    (objections, pain points, buying reasons, competitor mentions, feature requests and
+    more). Takes no inputs, always returns the same list, and writes nothing."""
     return [asdict(c) for c in load_categories()]
 
 
 def check_quotes_remote(
-    extracts: list[dict],
-    sources: dict[str, str],
-    strict: bool = False,
-    fold_accents: bool = False,
-) -> dict:
-    """Verify every quote in the extracts against its own source, word for word.
+    extracts: Extracts,
+    sources: SourcesRequired,
+    strict: Strict = False,
+    fold_accents: FoldAccents = False,
+) -> CheckResult:
+    """Verify every quote in the extracts, word for word, against its own source.
 
-    extracts: extract objects, each {"source_id": str, "insights": [{"category", "insight",
-    "quote", "theme"?, "timestamp"?}]}. sources: {source_id: full text}. Returns per-quote
-    status (verified / rejected / too_short), the closest real passage for rejected quotes, a
-    summary, and exit_code (0 = pass, 1 = some quote was rejected)."""
+    Call it after extracting insights and before showing any quote: a quote it rejects was
+    not found in its source and must not be presented. Takes the sources inline and writes
+    nothing. Returns a verdict per quote (verified, rejected or too_short) with the closest
+    real passage for each rejected one, totals, and exit_code (0 all verified, 1 any
+    rejected). For the written-up findings, call build_report next."""
     return check_quotes(extracts, sources=sources, strict=strict, fold_accents=fold_accents)
 
 
 def build_report_remote(
-    extracts: list[dict], sources: dict[str, str], fold_accents: bool = False
-) -> dict:
-    """Build the voice-of-customer report from verified quotes only. Same inputs as
-    check_quotes. Returns {"markdown": str, "json": dict}."""
+    extracts: Extracts, sources: SourcesRequired, fold_accents: FoldAccents = False
+) -> ReportResult:
+    """Build the voice-of-customer report from verified quotes only.
+
+    Use it when the user wants the findings written up: insights are grouped by category
+    and theme, and any quote check_quotes would reject is left out and listed separately.
+    Call check_quotes instead when you only need the verdicts. Takes the sources inline and
+    writes nothing. Returns {"markdown": the report as Markdown, "json": the same report as
+    data}."""
     return build_report_tool(extracts, sources=sources, fold_accents=fold_accents)
+
+
+def _describe(fn) -> str:
+    """The docstring as clean paragraphs: what MCP clients show an agent."""
+    paragraphs = inspect.cleandoc(fn.__doc__ or "").split("\n\n")
+    return "\n\n".join(" ".join(p.split()) for p in paragraphs)
 
 
 def build_server(allow_paths: bool = True):
@@ -119,11 +223,19 @@ def build_server(allow_paths: bool = True):
             "copied verbatim, then call check_quotes; never present a quote it rejects."
         ),
     )
-    server.add_tool(check_quotes if allow_paths else check_quotes_remote, name="check_quotes")
-    server.add_tool(
-        build_report_tool if allow_paths else build_report_remote, name="build_report"
-    )
-    server.add_tool(list_categories, name="list_categories")
+    from mcp.types import ToolAnnotations
+
+    read_only = ToolAnnotations(**READ_ONLY)
+    tools = [
+        (check_quotes if allow_paths else check_quotes_remote, "check_quotes",
+         "Check quotes against their sources"),
+        (build_report_tool if allow_paths else build_report_remote, "build_report",
+         "Build the voice-of-customer report"),
+        (list_categories, "list_categories", "List insight categories"),
+    ]
+    for fn, name, title in tools:
+        server.add_tool(fn, name=name, title=title, description=_describe(fn),
+                        annotations=read_only)
     return server
 
 
