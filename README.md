@@ -9,6 +9,7 @@
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-7C5CFF?style=flat-square">
   <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-22D3EE?style=flat-square">
   <img alt="Agent Skill + MCP" src="https://img.shields.io/badge/agent%20skill-%2B%20MCP-24292f?style=flat-square">
+  <a href="https://mcprush.com/to/onrecord-mcp?ref=badge"><img alt="onrecord MCP server on mcprush" src="https://mcprush.com/badge/onrecord-mcp/compact.svg"></a>
 </p>
 
 **Turn sales calls, reviews and interviews into a voice-of-customer report where every quote is checked, word for word, against its source.**
